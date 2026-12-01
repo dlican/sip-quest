@@ -4,7 +4,7 @@ Everything Play Console asks for, in the order the Console asks. Like the App St
 listing (`app-store.md`), keep every field free of drinking language.
 
 ## Create app
-- **App name (30 max):** Party Party: Pixel Games
+- **App name (30 max):** Party Party
 - **Default language:** English (United States) – en-US
 - **App or game:** Game
 - **Free or paid:** Free
@@ -49,8 +49,8 @@ No accounts, no ads, no tracking, no internet needed. Nothing leaves your phone.
 **Graphics:**
 - App icon (512 x 512): `docs/store/play-icon-512.png`
 - Feature graphic (1024 x 500): `docs/store/feature-graphic-1024x500.png`
-- Phone screenshots: `docs/store/android-phone/01.png` to `06.png` (1320 x 2640;
-  Play rejects anything taller than 2:1, so these are the iPhone shots cropped)
+- Phone screenshots: `docs/store/android-phone/01.png` to `06.png` (1080 x 1920;
+  Play wants 16:9 or 9:16, so these are the iPhone shots cropped and scaled)
 
 ## App content (Policy → App content)
 - **Privacy policy:** https://dlican.github.io/sip-quest/privacy.html

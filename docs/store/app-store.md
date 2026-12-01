@@ -10,11 +10,11 @@ repeated submissions can cost the developer account. Keep every field below free
 of drinking language: no "drink", "shots", "booze", "pregame" or "drinking game".
 
 ## App record
-- **Name:** Party Party: Pixel Games ("Party Party" was taken; the icon still says Party Party)
+- **Name:** Party Party: Pixel Game ("Party Party" was taken; the icon still says Party Party)
 - **Bundle ID:** com.funapps.partyParty
 - **SKU:** partyparty-ios
 - **Primary language:** English (U.S.)
-- **Primary category:** Games → Party · **Secondary:** Games → Card
+- **Primary category:** Games (subcategories Family, Card) · **Secondary:** Entertainment. Apple has no Party subcategory.
 - **Price:** Free
 
 ## Version info

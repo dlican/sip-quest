@@ -15,7 +15,8 @@ class KingsRule {
 const Map<int, KingsRule> defaultKingsRules = {
   1: KingsRule('Hot Seat',
       'Everyone gets to ask you one question. Answer honestly, or take a penalty.'),
-  2: KingsRule('You', 'Pick someone to take a penalty.'),
+  2: KingsRule('Back to Back',
+      'Pick two people to sit back to back. Everyone else asks questions like "Who is the better driver?" and both raise a hand if they think it is them. Exactly one hand up means they agree. Both or neither means they disagree, and the pair takes a penalty.'),
   3: KingsRule('Give Three', 'Hand out 3 penalties. Give them all to one person or split them up.'),
   4: KingsRule('Story Time',
       'Say one word to start a story. Going round, each person repeats the whole story so far and adds a word. Miss or mix up a word and take a penalty.'),

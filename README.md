@@ -12,7 +12,7 @@ Fully offline: no backend, no accounts, no network calls.
 
 ## Screenshots
 
-**Three styles:** Neon Arcade, Pixel Tavern, Pocket Mono.
+**Eight styles:** Neon Arcade, Pixel Tavern, Pocket Mono, Amber Terminal, Deep Sea, Vapor Sunset, Lava Forge, Frost Byte. Pick one in Settings or tap the Style button to cycle.
 
 <table>
 <tr><td align="center"><img src="docs/media/screens/home-neon.png" width="220" alt="Neon Arcade"><br><sub>Neon Arcade</sub></td><td align="center"><img src="docs/media/screens/home-tavern.png" width="220" alt="Pixel Tavern"><br><sub>Pixel Tavern</sub></td><td align="center"><img src="docs/media/screens/home-pocket.png" width="220" alt="Pocket Mono"><br><sub>Pocket Mono</sub></td></tr>

@@ -34,72 +34,123 @@ class _PlayersScreenState extends State<PlayersScreen> {
     final pal = app.palette;
     return PixelScaffold(
       title: 'Names',
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          if (widget.reason != null) ...[
-            PixelBox(
-              borderColor: pal.accent,
-              child: Text(widget.reason!, style: PixelFonts.body(pal.accent)),
-            ),
-            const SizedBox(height: 16),
-          ],
-          PixelBox(
-            padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
-            child: Row(
+      body: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            sliver: SliverList.list(
               children: [
-                Expanded(
-                  child: TextField(
-                    controller: _ctrl,
-                    focusNode: _focus,
-                    autofocus: false,
-                    textCapitalization: TextCapitalization.words,
-                    style: PixelFonts.body(pal.text, size: 28),
-                    cursorColor: pal.accent,
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: 'Player name',
-                      hintStyle: PixelFonts.body(pal.textDim, size: 28),
-                    ),
-                    onSubmitted: (_) => _add(),
+                if (widget.reason != null) ...[
+                  PixelBox(
+                    borderColor: pal.accent,
+                    child: Text(widget.reason!, style: PixelFonts.body(pal.accent)),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                PixelBox(
+                  padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _ctrl,
+                          focusNode: _focus,
+                          autofocus: false,
+                          textCapitalization: TextCapitalization.words,
+                          style: PixelFonts.body(pal.text, size: 28),
+                          cursorColor: pal.accent,
+                          decoration: InputDecoration(
+                            border: InputBorder.none,
+                            hintText: 'Player name',
+                            hintStyle: PixelFonts.body(pal.textDim, size: 28),
+                          ),
+                          onSubmitted: (_) => _add(),
+                        ),
+                      ),
+                      PixelButton(label: '+', onTap: _add, size: 16),
+                    ],
                   ),
                 ),
-                PixelButton(label: '+', onTap: _add, size: 16),
+                const SizedBox(height: 20),
+                if (app.players.isEmpty)
+                  Text(
+                    'Optional. Every game works without names.\nAdd them and the phone will call whose turn it is.',
+                    textAlign: TextAlign.center,
+                    style: PixelFonts.body(pal.textDim),
+                  )
+                else if (app.players.length > 1)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Text(
+                      'Drag the handles to match where everyone sits. Turns go in this order.',
+                      style: PixelFonts.body(pal.textDim, size: 22),
+                    ),
+                  ),
               ],
             ),
           ),
-          const SizedBox(height: 20),
-          if (app.players.isEmpty)
-            Text('Optional. Every game works without names.\nAdd them and the phone will call whose turn it is.',
-                textAlign: TextAlign.center, style: PixelFonts.body(pal.textDim)),
-          for (var i = 0; i < app.players.length; i++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: PixelBox(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                child: Row(
-                  children: [
-                    Text('P${i + 1}', style: PixelFonts.title(pal.secondary, size: 11)),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Text(app.players[i], style: PixelFonts.body(pal.text, size: 28)),
-                    ),
-                    GestureDetector(
-                      onTap: () => app.removePlayer(app.players[i]),
-                      child: Padding(
-                        padding: const EdgeInsets.all(6),
-                        child: Text('X', style: PixelFonts.title(pal.primary, size: 14)),
-                      ),
-                    ),
-                  ],
-                ),
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            sliver: SliverReorderableList(
+              itemCount: app.players.length,
+              onReorderItem: app.movePlayer,
+              proxyDecorator: (child, _, _) => Material(type: MaterialType.transparency, child: child),
+              itemBuilder: (context, i) => Padding(
+                key: ValueKey(app.players[i]),
+                padding: const EdgeInsets.only(bottom: 10),
+                child: _PlayerRow(index: i, name: app.players[i], onRemove: () => app.removePlayer(app.players[i])),
               ),
             ),
-          const SizedBox(height: 12),
-          PixelButton(
-            label: 'Done',
-            expand: true,
-            onTap: () => Navigator.of(context).maybePop(),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+            sliver: SliverToBoxAdapter(
+              child: PixelButton(
+                label: 'Done',
+                expand: true,
+                onTap: () => Navigator.of(context).maybePop(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PlayerRow extends StatelessWidget {
+  const _PlayerRow({required this.index, required this.name, required this.onRemove});
+  final int index;
+  final String name;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.pal;
+    return PixelBox(
+      padding: const EdgeInsets.fromLTRB(4, 4, 14, 4),
+      child: Row(
+        children: [
+          ReorderableDragStartListener(
+            index: index,
+            child: Semantics(
+              label: 'Drag to move $name',
+              child: Padding(
+                key: Key('drag-$name'),
+                padding: const EdgeInsets.all(10),
+                child: Icon(Icons.drag_handle, color: pal.textDim, size: 24),
+              ),
+            ),
+          ),
+          Text('P${index + 1}', style: PixelFonts.title(pal.secondary, size: 11)),
+          const SizedBox(width: 14),
+          Expanded(child: Text(name, style: PixelFonts.body(pal.text, size: 28))),
+          GestureDetector(
+            onTap: onRemove,
+            child: Padding(
+              padding: const EdgeInsets.all(6),
+              child: Text('X', style: PixelFonts.title(pal.primary, size: 14)),
+            ),
           ),
         ],
       ),

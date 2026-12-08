@@ -467,6 +467,58 @@ void main() {
     await unmount(tester);
   });
 
+  test('players can be moved to a new seat', () {
+    final state = AppState();
+    for (final n in ['A', 'B', 'C', 'D']) {
+      state.addPlayer(n);
+    }
+    state.movePlayer(0, 2);
+    expect(state.players, ['B', 'C', 'A', 'D']);
+    state.movePlayer(3, 0);
+    expect(state.players, ['D', 'B', 'C', 'A']);
+  });
+
+  testWidgets('dragging a name handle reorders the seats', (tester) async {
+    final state = AppState();
+    for (final n in players) {
+      state.addPlayer(n);
+    }
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(PartyPartyApp(state: state));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tapText(tester, 'NAMES: 4');
+    await tester.pump(const Duration(milliseconds: 500));
+    final handle = find.byKey(const Key('drag-Deez'));
+    final g = await tester.startGesture(tester.getCenter(handle));
+    await tester.pump(const Duration(milliseconds: 100));
+    // Two rows down.
+    for (var i = 0; i < 10; i++) {
+      await g.moveBy(const Offset(0, 16));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    await g.up();
+    await tester.pumpAndSettle();
+    expect(state.players.first, 'Sam');
+    expect(state.players.indexOf('Deez'), greaterThan(0));
+  });
+
+  testWidgets('settings style picker lists every style', (tester) async {
+    final state = AppState();
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(PartyPartyApp(state: state));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.byIcon(Icons.settings));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('FROST BYTE'), 300);
+    await tester.tap(find.text('FROST BYTE'));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(state.palette, SipPalette.frost);
+  });
+
   testWidgets('settings toggles sound, haptics and volume', (tester) async {
     final state = AppState();
     tester.view.physicalSize = const Size(1080, 2340);

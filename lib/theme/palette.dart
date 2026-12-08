@@ -109,7 +109,117 @@ class SipPalette {
     scanlines: true,
   );
 
-  static const all = [neon, tavern, pocket];
+  /// Direction 4: old green-screen's warmer cousin. One colour, lots of glow.
+  static const amber = SipPalette(
+    id: 'amber',
+    name: 'Amber Terminal',
+    tagline: 'Monochrome CRT, glowing amber on black',
+    bg: Color(0xFF1A0F00),
+    bgAlt: Color(0xFF241500),
+    panel: Color(0xFF3A2300),
+    border: Color(0xFFFFB000),
+    primary: Color(0xFFFFB000),
+    secondary: Color(0xFFE07A00),
+    accent: Color(0xFFFFE08A),
+    text: Color(0xFFFFE8C2),
+    textDim: Color(0xFFB88A3E),
+    cardFace: Color(0xFFF5D7A0),
+    cardRed: Color(0xFFA33A00),
+    cardBlack: Color(0xFF1A0F00),
+    cardBackA: Color(0xFFFFB000),
+    cardBackB: Color(0xFF7A4A00),
+    scanlines: true,
+  );
+
+  /// Direction 5: under the waves. Calm blues with bright coral.
+  static const ocean = SipPalette(
+    id: 'ocean',
+    name: 'Deep Sea',
+    tagline: 'Midnight water, coral and teal',
+    bg: Color(0xFF02121F),
+    bgAlt: Color(0xFF062236),
+    panel: Color(0xFF0B3350),
+    border: Color(0xFF2EC4B6),
+    primary: Color(0xFFFF6B6B),
+    secondary: Color(0xFF2EC4B6),
+    accent: Color(0xFFFFD166),
+    text: Color(0xFFE8F7FF),
+    textDim: Color(0xFF7FA8C2),
+    cardFace: Color(0xFFF1FAFF),
+    cardRed: Color(0xFFE63946),
+    cardBlack: Color(0xFF0A1A2A),
+    cardBackA: Color(0xFF2EC4B6),
+    cardBackB: Color(0xFF0B5563),
+    scanlines: false,
+  );
+
+  /// Direction 6: a retro sunset drive. Warm peach against purple sky.
+  static const sunset = SipPalette(
+    id: 'sunset',
+    name: 'Vapor Sunset',
+    tagline: 'Vaporwave dusk, peach and violet',
+    bg: Color(0xFF1B0B2E),
+    bgAlt: Color(0xFF2A1145),
+    panel: Color(0xFF3D1A5C),
+    border: Color(0xFFFF7EB6),
+    primary: Color(0xFFFF7E5F),
+    secondary: Color(0xFFB967FF),
+    accent: Color(0xFFFEDA75),
+    text: Color(0xFFFFF0F7),
+    textDim: Color(0xFFC49BD8),
+    cardFace: Color(0xFFFFF5E8),
+    cardRed: Color(0xFFE5446D),
+    cardBlack: Color(0xFF22102F),
+    cardBackA: Color(0xFFFF7EB6),
+    cardBackB: Color(0xFF6B2C91),
+    scanlines: true,
+  );
+
+  /// Direction 7: deep in a volcano. Hot, loud and high contrast.
+  static const lava = SipPalette(
+    id: 'lava',
+    name: 'Lava Forge',
+    tagline: 'Molten orange on volcanic rock',
+    bg: Color(0xFF120707),
+    bgAlt: Color(0xFF1E0C0A),
+    panel: Color(0xFF341512),
+    border: Color(0xFFFF5A1F),
+    primary: Color(0xFFFF3D00),
+    secondary: Color(0xFFFFB627),
+    accent: Color(0xFFFFF07A),
+    text: Color(0xFFFFEDE0),
+    textDim: Color(0xFFC08A75),
+    cardFace: Color(0xFFFFF1E6),
+    cardRed: Color(0xFFD1261B),
+    cardBlack: Color(0xFF1A0B08),
+    cardBackA: Color(0xFFFF5A1F),
+    cardBackB: Color(0xFF7A1E0C),
+    scanlines: false,
+  );
+
+  /// Direction 8: a frozen arcade. Cool, crisp and easy on the eyes.
+  static const frost = SipPalette(
+    id: 'frost',
+    name: 'Frost Byte',
+    tagline: 'Icy blues, mint and lavender',
+    bg: Color(0xFF0B1426),
+    bgAlt: Color(0xFF111E36),
+    panel: Color(0xFF1A2D4F),
+    border: Color(0xFF9AE6FF),
+    primary: Color(0xFF6FD3FF),
+    secondary: Color(0xFFC4B5FD),
+    accent: Color(0xFF7CFFCB),
+    text: Color(0xFFF0F6FF),
+    textDim: Color(0xFF8EA4C8),
+    cardFace: Color(0xFFF4F8FF),
+    cardRed: Color(0xFFE0475B),
+    cardBlack: Color(0xFF0E1A30),
+    cardBackA: Color(0xFF6FD3FF),
+    cardBackB: Color(0xFF24507A),
+    scanlines: false,
+  );
+
+  static const all = [neon, tavern, pocket, amber, ocean, sunset, lava, frost];
 }
 
 /// Text styles. Titles use a chunky 8-bit font, body copy uses a taller

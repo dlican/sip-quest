@@ -111,6 +111,15 @@ class AppState extends ChangeNotifier {
     _changed();
   }
 
+  /// Moves a player to a new seat. [to] is the index the player should end
+  /// up at, counted after removing them from [from].
+  void movePlayer(int from, int to) {
+    if (from < 0 || from >= _players.length) return;
+    final p = _players.removeAt(from);
+    _players.insert(to.clamp(0, _players.length), p);
+    _changed();
+  }
+
   void clearPlayers() {
     _players.clear();
     _changed();

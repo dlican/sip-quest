@@ -42,6 +42,7 @@ void main() {
       expect(g.thumbMaster, expected);
     }
     expect(defaultKingsRules[1]!.title, 'Hot Seat');
+    expect(defaultKingsRules[2]!.title, 'Back to Back');
     expect(defaultKingsRules[3]!.title, 'Give Three');
     expect(defaultKingsRules[4]!.title, 'Story Time');
     expect(defaultKingsRules[5]!.title, 'Drive');

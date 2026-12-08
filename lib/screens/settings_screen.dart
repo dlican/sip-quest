@@ -20,7 +20,10 @@ class SettingsScreen extends StatelessWidget {
         children: [
           const SoundSettings(),
           _Section('LOOK'),
-          PixelButton(label: 'Style: ${pal.name}', size: 11, expand: true, color: pal.accent, onTap: app.cyclePalette),
+          for (final style in SipPalette.all) ...[
+            _StyleRow(style: style, selected: style == pal, onTap: () => app.setPalette(style)),
+            const SizedBox(height: 10),
+          ],
           const SizedBox(height: 24),
           Text(
             'Settings are saved on this phone.',
@@ -97,6 +100,57 @@ class SoundSettings extends StatelessWidget {
           },
         ),
       ],
+    );
+  }
+}
+
+/// One style in the picker, drawn in its own colours so you can preview it.
+class _StyleRow extends StatelessWidget {
+  const _StyleRow({required this.style, required this.selected, required this.onTap});
+  final SipPalette style;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.pal;
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: style.name,
+      child: Pressable(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: style.bg,
+            border: Border.all(color: selected ? pal.accent : style.border, width: selected ? 5 : 3),
+          ),
+          child: Row(
+            children: [
+              for (final c in [style.primary, style.secondary, style.accent])
+                Container(
+                  width: 18,
+                  height: 18,
+                  margin: const EdgeInsets.only(right: 4),
+                  decoration: BoxDecoration(color: c, border: Border.all(color: style.cardBlack, width: 2)),
+                ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(style.name.toUpperCase(), style: PixelFonts.title(style.primary, size: 11)),
+                    const SizedBox(height: 4),
+                    Text(style.tagline, style: PixelFonts.body(style.text, size: 20)),
+                  ],
+                ),
+              ),
+              if (selected) Text('ON', style: PixelFonts.title(style.accent, size: 10)),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

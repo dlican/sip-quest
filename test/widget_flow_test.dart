@@ -517,6 +517,20 @@ void main() {
     expect(state.players.indexOf('Deez'), greaterThan(0));
   });
 
+  testWidgets('feedback: pick a kind, write a message, then send unlocks', (tester) async {
+    await pumpApp(tester);
+    await tester.scrollUntilVisible(find.text('SEND FEEDBACK'), 400);
+    await tapText(tester, 'SEND FEEDBACK');
+    expect(find.text('FEEDBACK'), findsOneWidget);
+    PixelButton send() => tester.widget<PixelButton>(find.widgetWithText(PixelButton, 'SEND EMAIL'));
+    expect(send().onTap, isNull);
+    await tapText(tester, 'Bug report');
+    expect(find.text('What happened, and what were you doing?'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('feedback-text')), 'The dial froze');
+    await tester.pump();
+    expect(send().onTap, isNotNull);
+  });
+
   testWidgets('settings style picker lists every style', (tester) async {
     final state = AppState();
     tester.view.physicalSize = const Size(1080, 2340);

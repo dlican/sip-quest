@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../theme/palette.dart';
 import '../widgets/pixel_ui.dart';
 import '../widgets/sprites.dart';
+import 'feedback_screen.dart';
 import '../l10n/l10n.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -53,6 +54,14 @@ class AboutScreen extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 16),
+          PixelButton(
+            label: 'Send feedback',
+            expand: true,
+            size: 11,
+            color: pal.secondary,
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const FeedbackScreen())),
           ),
           const SizedBox(height: 16),
           Text(

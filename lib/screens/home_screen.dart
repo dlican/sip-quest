@@ -11,6 +11,7 @@ import '../widgets/motion.dart';
 import '../widgets/pixel_ui.dart';
 import '../widgets/sprites.dart';
 import 'about_screen.dart';
+import 'feedback_screen.dart';
 import 'players_screen.dart';
 import 'settings_screen.dart';
 import '../l10n/l10n.dart';
@@ -145,6 +146,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             color: pal.panel,
             textColor: pal.text,
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AboutScreen())),
+          ),
+          const SizedBox(height: 10),
+          PixelButton(
+            label: 'Send feedback',
+            size: 10,
+            expand: true,
+            color: pal.panel,
+            textColor: pal.text,
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const FeedbackScreen())),
           ),
         ]),
       ),

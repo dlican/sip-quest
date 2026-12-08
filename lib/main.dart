@@ -18,13 +18,14 @@ Future<void> main() async {
   await state.load();
   Fx.init();
   String? open;
-  // Web preview only: ?style=tavern&players=A,B,C&open=kings_cup
+  // Web preview only: ?style=tavern&players=A,B,C&open=kings_cup&lang=de
   // lets a browser preview jump straight to a styled screen.
   if (kIsWeb) {
     final q = Uri.base.queryParameters;
     for (final p in SipPalette.all) {
       if (p.id == q['style']) state.setPalette(p);
     }
+    if (supportedLanguages.contains(q['lang'])) state.setLanguage(q['lang']);
     for (final n in (q['players'] ?? '').split(',')) {
       state.addPlayer(n);
     }

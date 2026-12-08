@@ -152,17 +152,24 @@ class Fx {
     _buzz(HapticFeedback.mediumImpact);
   }
 
-  static DateTime _lastDial = DateTime(0);
+  static DateTime _lastDetent = DateTime(0);
 
-  /// A detent click while turning a dial. Fast drags would ask for clicks
-  /// quicker than audio can start them, so extras are dropped rather than
-  /// queued; otherwise clicks keep trailing after the dial stops.
-  static void dial() {
+  /// A detent click while dragging something along: turning a dial, or a
+  /// name passing another seat. Fast drags would ask for clicks quicker than
+  /// audio can start them, so extras are dropped rather than queued;
+  /// otherwise clicks keep trailing after the drag stops.
+  static void detent() {
     final now = DateTime.now();
-    if (now.difference(_lastDial) < const Duration(milliseconds: 70)) return;
-    _lastDial = now;
+    if (now.difference(_lastDetent) < const Duration(milliseconds: 70)) return;
+    _lastDetent = now;
     play(Sfx.spin);
     _buzz(HapticFeedback.selectionClick);
+  }
+
+  /// Something was refused, like a duplicate name.
+  static void nope() {
+    play(Sfx.close);
+    _buzz(HapticFeedback.heavyImpact);
   }
 
   /// One riffle of the deck.

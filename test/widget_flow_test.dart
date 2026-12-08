@@ -506,13 +506,18 @@ void main() {
     final handle = find.byKey(const Key('drag-Deez'));
     final g = await tester.startGesture(tester.getCenter(handle));
     await tester.pump(const Duration(milliseconds: 100));
-    // Two rows down.
+    // Picked up on the first move, then two rows down, clicking as it
+    // passes each name.
+    final sounds = <Sfx?>[];
     for (var i = 0; i < 10; i++) {
       await g.moveBy(const Offset(0, 16));
-      await tester.pump(const Duration(milliseconds: 16));
+      await tester.pump(const Duration(milliseconds: 100));
+      sounds.add(Fx.last);
     }
+    expect(sounds, containsAllInOrder([Sfx.select, Sfx.spin]));
     await g.up();
     await tester.pumpAndSettle();
+    expect(Fx.last, Sfx.flip);
     expect(state.players.first, 'Sam');
     expect(state.players.indexOf('Deez'), greaterThan(0));
   });
@@ -529,6 +534,22 @@ void main() {
     await tester.enterText(find.byKey(const Key('feedback-text')), 'The dial froze');
     await tester.pump();
     expect(send().onTap, isNotNull);
+  });
+
+  testWidgets('adding, refusing and removing names each sound different', (tester) async {
+    await pumpApp(tester, names: const ['Deez']);
+    await tapText(tester, 'NAMES: 1');
+    await tester.enterText(find.byType(TextField), 'Sam');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump();
+    expect(Fx.last, Sfx.coin);
+    await tester.enterText(find.byType(TextField), 'sam');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump();
+    expect(Fx.last, Sfx.close);
+    await tester.tap(find.text('X').first);
+    await tester.pump();
+    expect(Fx.last, Sfx.pass);
   });
 
   testWidgets('settings style picker lists every style', (tester) async {

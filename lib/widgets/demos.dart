@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import '../games/cards.dart';
+import '../games/dial/dial.dart';
+import '../games/dial/dial_screen.dart';
 import '../theme/palette.dart';
 import 'playing_card.dart';
 import 'sprites.dart';
@@ -257,18 +259,23 @@ Widget imposterDemo(BuildContext context, double t) {
 
 Widget dialDemo(BuildContext context, double t) {
   final pal = context.pal;
-  const left = 30.0, width = 220.0;
-  final needle = 0.2 + 0.45 * seg(t, 0.25, 0.6);
+  final shown = t >= 0.68;
   return Stack(
     children: [
-      at(left, 8, Text('COLD', style: PixelFonts.title(pal.text, size: 8))),
-      at(left + width - 26, 8, Text('HOT', style: PixelFonts.title(pal.text, size: 8))),
-      at(left, 26, Container(width: width, height: 50, color: pal.cardBlack)),
-      at(left + width * 0.55, 26, fade(seg(t, 0.68, 0.74), Container(width: width * 0.2, height: 50, color: pal.secondary))),
-      at(left + width * 0.6, 26, fade(seg(t, 0.68, 0.74), Container(width: width * 0.1, height: 50, color: pal.primary))),
-      at(left + width * needle - 3, 22, Container(width: 6, height: 58, color: pal.text)),
-      at(left + 60, 96, fade(seg(t, 0.05, 0.15), DemoBubble('"SOUP"'))),
-      at(left + 150, 96, popScale(seg(t, 0.76, 0.84), DemoBubble('+3', color: pal.secondary))),
+      at(
+        8,
+        10,
+        SizedBox(
+          width: 190,
+          child: PixelDial(
+            spectrum: const Spectrum('Cold', 'Hot'),
+            target: shown ? 64 : null,
+            guess: 100 * (0.2 + 0.42 * seg(t, 0.25, 0.6)),
+          ),
+        ),
+      ),
+      at(206, 24, fade(seg(t, 0.05, 0.15), DemoBubble('"SOUP"'))),
+      at(216, 100, popScale(seg(t, 0.76, 0.84), DemoBubble('+3', color: pal.secondary))),
     ],
   );
 }

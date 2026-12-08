@@ -66,9 +66,9 @@ const Map<String, HowTo> howToPlay = {
     demo: dialDemo,
     period: Duration(milliseconds: 4200),
     steps: [
-      'The clue giver secretly sees a target on a scale, like Cold to Hot.',
-      'They say one thing that sits right at the target ("soup", "a sauna").',
-      'Everyone else talks it over and drags the needle where they think it is.',
+      'Play the scale deck, or make your own dial: name both ends and set the target yourself.',
+      'The clue giver secretly sees the target, then says one thing that sits right on it ("soup", "a sauna").',
+      'Everyone else talks it over and turns the dial to where they think it is.',
       'Lock it in: 4 points for a bullseye, then 3 and 2 for close calls.',
     ],
     penalty: 'Miss completely: the guessers take a penalty. Bullseye: the clue giver hands one out.',
@@ -111,7 +111,7 @@ const Map<String, HowTo> howToPlay = {
     steps: [
       'Everyone picks a suit to cheer for.',
       'Turn the phone sideways. Each card drawn moves that suit\'s ace forward.',
-      'Once every horse passes a sideways setback card, it flips and that suit moves back.',
+      'When the first horse reaches a sideways setback card, it flips and that suit moves back.',
     ],
     penalty: 'If your horse wins, hand out a dare. Everyone else takes a penalty.',
   ),

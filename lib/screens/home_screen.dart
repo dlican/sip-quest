@@ -6,9 +6,11 @@ import '../app_state.dart';
 import '../games/how_to_play.dart';
 import '../games/registry.dart';
 import '../theme/palette.dart';
+import '../widgets/game_icon.dart';
 import '../widgets/motion.dart';
 import '../widgets/pixel_ui.dart';
 import '../widgets/sprites.dart';
+import 'about_screen.dart';
 import 'players_screen.dart';
 import 'settings_screen.dart';
 
@@ -19,14 +21,19 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMixin {
+class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   // Tiles slide in one after another when the app opens.
   late final AnimationController _intro =
       AnimationController(vsync: this, duration: const Duration(milliseconds: 900))..forward();
 
+  // Drives every tile's idle icon animation.
+  late final AnimationController _idle =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 2600))..repeat();
+
   @override
   void dispose() {
     _intro.dispose();
+    _idle.dispose();
     super.dispose();
   }
 
@@ -113,6 +120,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               i,
               _GameTile(
                 game: gameModes[i],
+                clock: _idle,
+                phase: i * 0.37 % 1.0,
                 onTap: () => _open(gameModes[i]),
                 onHelp: () => showHowToPlay(context, gameModes[i].id),
               ),
@@ -125,6 +134,15 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                 textAlign: TextAlign.center,
                 style: PixelFonts.body(pal.textDim, size: 20)),
           ),
+          const SizedBox(height: 16),
+          PixelButton(
+            label: 'About the developer',
+            size: 10,
+            expand: true,
+            color: pal.panel,
+            textColor: pal.text,
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AboutScreen())),
+          ),
         ]),
       ),
     );
@@ -132,8 +150,16 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 }
 
 class _GameTile extends StatelessWidget {
-  const _GameTile({required this.game, required this.onTap, required this.onHelp});
+  const _GameTile({
+    required this.game,
+    required this.clock,
+    required this.phase,
+    required this.onTap,
+    required this.onHelp,
+  });
   final GameMode game;
+  final Animation<double> clock;
+  final double phase;
   final VoidCallback onTap;
   final VoidCallback onHelp;
 
@@ -150,7 +176,7 @@ class _GameTile extends StatelessWidget {
               height: 72,
               color: pal.bg,
               alignment: Alignment.center,
-              child: PixelSprite(game.icon, pixel: 5),
+              child: AnimatedGameIcon(id: game.id, sprite: game.icon, clock: clock, phase: phase),
             ),
             const SizedBox(width: 14),
             Expanded(

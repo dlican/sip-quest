@@ -1,0 +1,118 @@
+import 'package:flutter/material.dart';
+
+import '../app_state.dart';
+import '../theme/palette.dart';
+import '../widgets/pixel_ui.dart';
+import '../widgets/sprites.dart';
+
+class AboutScreen extends StatelessWidget {
+  const AboutScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.pal;
+    return PixelScaffold(
+      title: 'About',
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          const Center(child: FencersLogo()),
+          const SizedBox(height: 16),
+          Center(
+            child: Text(
+              'YFT GAMING',
+              style: PixelFonts.title(pal.primary, size: 22).copyWith(
+                shadows: [Shadow(color: pal.secondary, offset: const Offset(3, 3))],
+              ),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Center(child: Text('the developer', style: PixelFonts.body(pal.textDim, size: 22))),
+          const SizedBox(height: 20),
+          PixelBox(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('HI THERE!', style: PixelFonts.title(pal.accent, size: 12)),
+                const SizedBox(height: 10),
+                Text(
+                  'Some of my best nights are spent with my friends playing party games: '
+                  'shouting out clues, bluffing our way through rounds and laughing until it hurts.',
+                  style: PixelFonts.body(pal.text),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Party Party is the collection of the games we actually play. I put them all in one '
+                  'app so you can share the fun too. Grab your friends, pass the phone and have a great time!',
+                  style: PixelFonts.body(pal.text),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Made with love by YFT Gaming.',
+            textAlign: TextAlign.center,
+            style: PixelFonts.body(pal.textDim, size: 20),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The YFT Gaming fencers. Their blades clash and spark on a loop.
+class FencersLogo extends StatefulWidget {
+  const FencersLogo({super.key, this.pixel = 7});
+  final double pixel;
+
+  @override
+  State<FencersLogo> createState() => _FencersLogoState();
+}
+
+class _FencersLogoState extends State<FencersLogo> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  )..repeat();
+
+  // The spark goes out between clashes.
+  static final _noSpark = Sprites.fencers.edit({
+    for (var y = 0; y < Sprites.fencers.height; y++)
+      for (var x = 0; x < Sprites.fencers.width; x++)
+        if (Sprites.fencers.rows[y][x] == 'A') (x, y): '.',
+  });
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final px = widget.pixel;
+    return LayoutBuilder(
+      builder: (context, box) {
+        // Shrink to fit narrow screens, staying on whole pixels.
+        final fit = (box.maxWidth / Sprites.fencers.width).floorToDouble();
+        final p = fit < px ? fit.clamp(2.0, px) : px;
+        return AnimatedBuilder(
+          animation: _c,
+          builder: (context, _) {
+            final t = _c.value;
+            final clash = t < 0.35;
+            // Fixed height so the hop doesn't nudge the page.
+            return SizedBox(
+              height: (Sprites.fencers.height + 1) * p,
+              child: Padding(
+                padding: EdgeInsets.only(top: clash ? 0 : p),
+                child: PixelSprite(clash ? Sprites.fencers : _noSpark, pixel: p),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+}

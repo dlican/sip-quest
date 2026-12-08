@@ -8,6 +8,7 @@ import '../../app_state.dart';
 import '../../services/fx.dart';
 import '../../theme/palette.dart';
 import '../../widgets/motion.dart';
+import '../../widgets/pause_menu.dart';
 import '../../widgets/pixel_ui.dart';
 import '../how_to_play.dart';
 import '../../widgets/playing_card.dart';
@@ -105,7 +106,9 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
       } else {
         _auto = Timer.periodic(
           const Duration(milliseconds: 750),
-          (_) => _step(),
+          (_) {
+            if (!GamePause.isPaused) _step();
+          },
         );
       }
     });
@@ -246,8 +249,8 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
     );
   }
 
-  /// Setback cards lie sideways above the lanes, one per checkpoint. Once every
-  /// horse has passed one, it flips and that suit's horse moves back a step.
+  /// Setback cards lie sideways above the lanes, one per checkpoint. When the
+  /// first horse reaches one, it flips and that suit's horse moves back a step.
   Widget _track(BuildContext context, double width, double height) {
     final pal = context.pal;
     final r = _race;

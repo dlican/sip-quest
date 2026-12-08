@@ -12,9 +12,9 @@ class RaceEvent {
 
 /// Classic card horse race. The four aces are the horses. [trackLength] cards
 /// are laid face down along the side of the track. Each flip moves the horse
-/// of that suit forward one step. When every horse has passed a side card, it
-/// is turned over and that suit's horse moves back one. First horse past the
-/// last side card wins.
+/// of that suit forward one step. As soon as the first horse reaches a side
+/// card, it is turned over and that suit's horse moves back one. First horse
+/// past the last side card wins.
 class HorseRace {
   HorseRace({this.trackLength = 7, Random? random}) {
     final r = random ?? Random();
@@ -54,9 +54,9 @@ class HorseRace {
       winner = c.suit;
       return events;
     }
-    // Every horse past checkpoint N (1-based) flips side card N.
+    // The first horse to reach checkpoint N (1-based) flips side card N.
     while (sideRevealed < trackLength &&
-        position.values.every((p) => p >= sideRevealed + 1)) {
+        position.values.any((p) => p >= sideRevealed + 1)) {
       final side = sideCards[sideRevealed++];
       position[side.suit] = max(0, position[side.suit]! - 1);
       events.add(RaceEvent(side, side.suit, -1, checkpoint: true));

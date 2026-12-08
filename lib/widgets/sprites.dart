@@ -12,6 +12,17 @@ class Sprite {
   final List<String> rows;
   int get width => rows.first.length;
   int get height => rows.length;
+
+  /// A copy with some pixels repainted, keyed by (x, y). Handy for animation
+  /// frames that differ from the base art by a few pixels.
+  Sprite edit(Map<(int, int), String> pixels) {
+    final out = [for (final r in rows) r.split('')];
+    pixels.forEach((at, c) {
+      final (x, y) = at;
+      if (y < out.length && x < out[y].length) out[y][x] = c;
+    });
+    return Sprite([for (final r in out) r.join()]);
+  }
 }
 
 Color? spriteColor(String c, SipPalette p) => switch (c) {
@@ -114,15 +125,37 @@ class Sprites {
     '...SSSSSSSSSS.',
   ]);
 
+  /// YFT Gaming's logo: two fencers crossing blades.
+  static const fencers = Sprite([
+    '.......WWWW..........AA..........WWWW.......',
+    '......WWWWKK...TT...A..A...TT...KKWWWW......',
+    '..WW..WWWKKK.....TT..AA..TT.....KKKWWW..WW..',
+    '..WW..WWWWKK.......TT..TT.......KKWWWW..WW..',
+    '...W...WWWW..........TT..........WWWW...W...',
+    '...W....WWW......T.TT..TT.T......WWW....W...',
+    '...WWWWWWWWWWWWPPTT......TTSSWWWWWWWWWWWW...',
+    '........WWW......T........T......WWW........',
+    '........WWW......................WWW........',
+    '........WWW......................WWW........',
+    '........PPP......................SSS........',
+    '.......WW.WW....................WW.WW.......',
+    '......WW...WW..................WW...WW......',
+    '.....WW.....WW................WW.....WW.....',
+    '....WW.......WW..............WW.......WW....',
+    '...WW........WW..............WW........WW...',
+    '...WW........WW..............WW........WW...',
+    '..PPP........PPP............SSS........SSS..',
+  ]);
+
   static const fishbowl = Sprite([
     '..TTTTTTTTT..',
     '...T.....T...',
     '..T.W..W..T..',
     '.T..W.W.W..T.',
     'TSSSSSSSSSWST',
-    'TSPSSPPPSSSST',
-    'TSSPPPPBPSSST',
-    'TSPSSPPPSSSST',
+    'TSASSAAASSSST',
+    'TSSAAAABASSST',
+    'TSASSAAASSSST',
     '.TSSSSSSSSST.',
     '..TSSSSSSST..',
     '...TTTTTTT...',
@@ -132,7 +165,7 @@ class Sprites {
   static const spy = Sprite([
     '...SSSSS...',
     '...SSSSS...',
-    '..PPPPPPP..',
+    '..AAAAAAA..',
     'SSSSSSSSSSS',
     '..WWWWWWW..',
     '.KKKKWKKKK.',
@@ -301,14 +334,14 @@ class Sprites {
     '.......A.A',
     '........A.',
     '.......T..',
-    '...KKKKT..',
-    '..KKKKKK..',
-    '.KKTKKKKK.',
-    '.KTKKKKKK.',
-    '.KKKKKKKK.',
-    '.KKKKKKKK.',
-    '..KKKKKK..',
-    '...KKKK...',
+    '...TTTTT..',
+    '..TDDDDDT.',
+    '.TDWDDDDDT',
+    '.TWDDDDDDT',
+    '.TDDDDDDDT',
+    '.TDDDDDDDT',
+    '..TDDDDDT.',
+    '...TTTTT..',
   ]);
 
   static const boom = Sprite([

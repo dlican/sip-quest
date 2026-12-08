@@ -33,6 +33,21 @@ void main() {
     expect(g.draw(), isNull);
   });
 
+  test('a 10 makes the drawer Thumb Master until the next 10', () {
+    final g = KingsCupGame(players: ['A', 'B', 'C'], random: Random(5));
+    String? expected;
+    while (g.status == KingsCupStatus.playing) {
+      g.draw();
+      if (g.current!.rank == 10) expected = g.currentPlayer;
+      expect(g.thumbMaster, expected);
+    }
+    expect(defaultKingsRules[1]!.title, 'Hot Seat');
+    expect(defaultKingsRules[3]!.title, 'Give Three');
+    expect(defaultKingsRules[4]!.title, 'Story Time');
+    expect(defaultKingsRules[5]!.title, 'Drive');
+    expect(defaultKingsRules[10]!.title, 'Thumb Master');
+  });
+
   test('unique answer elimination and replay when everyone matches', () {
     final g = UniqueAnswerGame(host: 'H', contestants: ['A', 'B', 'C']);
     expect(g.eliminate({'A'}), isTrue);
@@ -53,6 +68,18 @@ void main() {
     final out = {for (var i = 0; i < 50; i++) deck.next()};
     expect(out.length, greaterThan(40));
     expect(out.every((q) => !q.contains('{L}')), isTrue);
+  });
+
+  test('a setback card flips as soon as the first horse reaches it', () {
+    for (var seed = 0; seed < 30; seed++) {
+      final r = HorseRace(random: Random(seed));
+      while (!r.isOver) {
+        r.step();
+        final lead = r.position.values.reduce(max);
+        // Every checkpoint up to the leader has been turned over.
+        if (!r.isOver) expect(r.sideRevealed, greaterThanOrEqualTo(min(lead, r.trackLength)));
+      }
+    }
   });
 
   test('horse race always finishes with a winner', () {

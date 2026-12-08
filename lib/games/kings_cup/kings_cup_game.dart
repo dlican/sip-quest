@@ -13,17 +13,20 @@ class KingsRule {
 
 /// The common house rules. Players can edit these in-game.
 const Map<int, KingsRule> defaultKingsRules = {
-  1: KingsRule('Clap Chain',
-      'Everyone starts clapping. You can only stop when the person before you stops. The drawer goes first and can stop whenever.'),
+  1: KingsRule('Hot Seat',
+      'Everyone gets to ask you one question. Answer honestly, or take a penalty.'),
   2: KingsRule('You', 'Pick someone to take a penalty.'),
-  3: KingsRule('Me', 'You take a penalty.'),
-  4: KingsRule('Floor', 'Last person to touch the floor takes a penalty.'),
-  5: KingsRule('Guys', 'All the guys take a penalty.'),
+  3: KingsRule('Give Three', 'Hand out 3 penalties. Give them all to one person or split them up.'),
+  4: KingsRule('Story Time',
+      'Say one word to start a story. Going round, each person repeats the whole story so far and adds a word. Miss or mix up a word and take a penalty.'),
+  5: KingsRule('Drive',
+      'Hold an imaginary wheel and say "Vroom" while turning it left or right; the turn passes that way. "Skrrt" sends it back the other way. Fumble or freeze and take a penalty.'),
   6: KingsRule('Ladies', 'All the ladies take a penalty.'),
   7: KingsRule('Heaven', 'Last person to point to the sky takes a penalty.'),
   8: KingsRule('Mate', 'Pick a mate. Every time you take a penalty, they do too, until the next 8.'),
   9: KingsRule('Rhyme', 'Say a word. Go around rhyming. First to repeat or freeze takes a penalty.'),
-  10: KingsRule('Categories', 'Pick a category. Go around naming things in it. First to blank takes a penalty.'),
+  10: KingsRule('Thumb Master',
+      'Until the next 10, you can put a finger on your nose at any time. Everyone must copy. Last to notice takes a penalty.'),
   11: KingsRule('Make a Rule', 'Invent a rule everyone must follow. Break it, take a penalty.'),
   12: KingsRule('Question Master',
       'Anyone who answers a question you ask takes a penalty, until the next Queen.'),
@@ -53,6 +56,7 @@ class KingsCupGame {
   int kingsDrawn = 0;
   int _turn = -1;
   String? questionMaster;
+  String? thumbMaster;
   KingsCupStatus status = KingsCupStatus.playing;
 
   bool get hasPlayers => _players.isNotEmpty;
@@ -76,6 +80,7 @@ class KingsCupGame {
       if (kingsDrawn == 4) status = KingsCupStatus.fourthKing;
     }
     if (c.rank == 12) questionMaster = currentPlayer;
+    if (c.rank == 10) thumbMaster = currentPlayer;
     if (status == KingsCupStatus.playing && deck.isEmpty) status = KingsCupStatus.deckEmpty;
     return c;
   }

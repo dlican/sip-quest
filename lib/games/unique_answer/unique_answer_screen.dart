@@ -6,6 +6,7 @@ import '../../app_state.dart';
 import '../../services/fx.dart';
 import '../../theme/palette.dart';
 import '../../widgets/motion.dart';
+import '../../widgets/pause_menu.dart';
 import '../../widgets/pixel_ui.dart';
 import '../how_to_play.dart';
 import '../../widgets/sprites.dart';
@@ -87,6 +88,7 @@ class _UniqueAnswerScreenState extends State<UniqueAnswerScreen> {
       _phase = _Phase.timing;
     });
     _timer = Timer.periodic(const Duration(milliseconds: 100), (t) {
+      if (GamePause.isPaused) return;
       final before = _left.ceil();
       setState(() => _left = (_left - 0.1).clamp(0, 999));
       if (_left.ceil() != before && _left <= 3 && _left > 0) Fx.tick();

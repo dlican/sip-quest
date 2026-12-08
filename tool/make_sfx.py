@@ -86,4 +86,19 @@ save('boom', mix(noise(0.7, vol=0.8, lp=0.25, release=0.35), tone([120], 0.5, sl
 save('coin', tone([B4 * 2, 1318.5], 0.06, duty=0.5, vol=0.22, release=1.0))
 save('spin', tone([1500], 0.012, duty=0.5, vol=0.15, release=0.2))
 save('start', tone([C5, G5, C6], 0.07, duty=0.5, vol=0.25, release=1.0))
+
+
+def riffle():
+    """A riffle shuffle: a burst of card clicks that speeds up, then a soft
+    whoosh as the halves bridge back together."""
+    out = []
+    gap = 0.034
+    for k in range(22):
+        click = noise(0.012, vol=0.5 - k * 0.012, lp=0.95, release=0.25)
+        out += click + [0.0] * int(RATE * gap)
+        gap = max(0.009, gap * 0.9)
+    return out + noise(0.16, vol=0.22, lp=0.35, release=1.2)
+
+
+save('shuffle', riffle())
 print('wrote', sorted(os.listdir(OUT)))

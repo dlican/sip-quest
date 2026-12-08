@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// The chiptune sound effects in assets/sfx (made by tool/make_sfx.py).
-enum Sfx { tap, select, open, close, flip, correct, pass, tick, alarm, win, lose, boom, coin, spin, start }
+enum Sfx { tap, select, open, close, flip, correct, pass, tick, alarm, win, lose, boom, coin, spin, start, shuffle }
 
 /// Sound + haptic feedback in one place, so every game feels the same and the
 /// settings screen can switch either off.
@@ -150,6 +150,12 @@ class Fx {
   static void coin() {
     play(Sfx.coin);
     _buzz(HapticFeedback.mediumImpact);
+  }
+
+  /// One riffle of the deck.
+  static void shuffle() {
+    play(Sfx.shuffle);
+    _pattern([HapticFeedback.selectionClick, HapticFeedback.selectionClick, HapticFeedback.lightImpact], gapMs: 90);
   }
 
   static void start() {

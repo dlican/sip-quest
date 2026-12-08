@@ -119,7 +119,7 @@ class _RideTheBusScreenState extends State<RideTheBusScreen> {
                                     ? 'OFF THE BUS!'
                                     : _last!.correct
                                     ? 'NICE!'
-                                    : 'WRONG!\nDrink and start over.',
+                                    : 'WRONG!\nStart over.',
                                 style: PixelFonts.title(
                                   _last!.correct ? pal.secondary : pal.primary,
                                   size: _last!.finished ? 18 : 14,

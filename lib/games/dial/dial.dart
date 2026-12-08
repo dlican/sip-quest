@@ -54,11 +54,17 @@ const spectrums = [
 /// A hidden target on a 0..100 dial. Guesses score by how close they land.
 class DialRound {
   DialRound({required this.spectrum, Random? random})
-      : target = 8 + (random ?? Random()).nextInt(85);
+      : target = randomTarget(random);
+
+  /// A dial the clue giver made up: their own two ends and their own target.
+  DialRound.custom({required this.spectrum, required int target}) : target = target.clamp(0, 100);
+
+  static int randomTarget([Random? random]) => 8 + (random ?? Random()).nextInt(85);
 
   final Spectrum spectrum;
 
-  /// Kept away from the very edges so every band fits on the dial.
+  /// Random targets stay away from the very edges so every band fits on the
+  /// dial. A custom target can sit anywhere from 0 to 100.
   final int target;
 
   /// Half-widths of the scoring bands, inner to outer.

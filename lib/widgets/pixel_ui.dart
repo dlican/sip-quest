@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../services/fx.dart';
 import '../theme/palette.dart';
 import 'motion.dart';
+import 'pause_menu.dart';
 
 const double kShadow = 4;
 
@@ -223,7 +224,8 @@ class PixelScaffold extends StatelessWidget {
   /// area (see [MediaQuery.paddingOf]) and draws its own buttons.
   final bool fullBleed;
 
-  /// Shows a "?" button that opens the game's how-to-play sheet.
+  /// Marks a game screen: shows a pause button whose menu has resume, how to
+  /// play (this callback), sound settings and exit.
   final VoidCallback? onHelp;
 
   @override
@@ -259,7 +261,11 @@ class PixelScaffold extends StatelessWidget {
                       for (final a in actions) ...[const SizedBox(width: 8), a],
                       if (onHelp != null) ...[
                         const SizedBox(width: 8),
-                        PixelIconButton(icon: Icons.question_mark, tooltip: 'How to play', onTap: onHelp!),
+                        PixelIconButton(
+                          icon: Icons.pause,
+                          tooltip: 'Pause',
+                          onTap: () => showPauseMenu(context, onHelp: onHelp),
+                        ),
                       ],
                     ],
                   ),

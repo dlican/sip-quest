@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../app_state.dart';
 import '../../services/fx.dart';
 import '../../theme/palette.dart';
+import '../../widgets/pause_menu.dart';
 import '../../widgets/pixel_ui.dart';
 import '../../widgets/sprites.dart';
 import '../charades/charades_words.dart';
@@ -103,6 +104,7 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
   void _runClock() {
     _timer?.cancel();
     _timer = Timer.periodic(_step, (_) {
+      if (GamePause.isPaused) return;
       final before = _left.inSeconds;
       _left -= _step;
       if (_left <= Duration.zero) {

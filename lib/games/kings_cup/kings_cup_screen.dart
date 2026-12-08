@@ -151,11 +151,27 @@ class _TurnBanner extends StatelessWidget {
           style: PixelFonts.title(pal.textDim, size: 10),
         ),
         Text(who ?? '', style: PixelFonts.body(pal.secondary, size: 26)),
-        const Spacer(),
-        if (game.questionMaster != null) ...[
-          Text('Q.M. ', style: PixelFonts.title(pal.textDim, size: 10)),
-          Text(game.questionMaster!, style: PixelFonts.body(pal.accent, size: 26)),
-        ],
+        const SizedBox(width: 10),
+        // Thumb Master and Question Master; shrinks to fit long names.
+        Expanded(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerRight,
+            child: Row(
+              children: [
+                if (game.thumbMaster != null) ...[
+                  Text('T.M. ', style: PixelFonts.title(pal.textDim, size: 10)),
+                  Text(game.thumbMaster!, style: PixelFonts.body(pal.accent, size: 26)),
+                ],
+                if (game.questionMaster != null) ...[
+                  if (game.thumbMaster != null) const SizedBox(width: 10),
+                  Text('Q.M. ', style: PixelFonts.title(pal.textDim, size: 10)),
+                  Text(game.questionMaster!, style: PixelFonts.body(pal.accent, size: 26)),
+                ],
+              ],
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -303,10 +319,21 @@ class _ShuffleDeckState extends State<_ShuffleDeck> with SingleTickerProviderSta
           vsync: this,
           duration: const Duration(milliseconds: 650 * _cycles),
         )
+        ..addListener(_riffleSound)
         ..addStatusListener((s) {
           if (s == AnimationStatus.completed) widget.onDone();
         })
         ..forward();
+  int _riffles = 0;
+
+  /// One riffle sound as each of the shuffle cycles starts.
+  void _riffleSound() {
+    final cycle = (_c.value * _cycles).floor();
+    if (cycle >= _riffles && cycle < _cycles) {
+      _riffles = cycle + 1;
+      Fx.shuffle();
+    }
+  }
 
   @override
   void dispose() {

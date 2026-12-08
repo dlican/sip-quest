@@ -101,7 +101,7 @@ class SipPalette {
     accent: Color(0xFFC4E538),
     text: Color(0xFFE0F8D0),
     textDim: Color(0xFF8BAC0F),
-    cardFace: Color(0xFF9BBC0F),
+    cardFace: Color(0xFFE0F8D0),
     cardRed: Color(0xFF0F380F),
     cardBlack: Color(0xFF0F380F),
     cardBackA: Color(0xFF306230),

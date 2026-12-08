@@ -30,19 +30,19 @@ Media is captured from the web build at phone size (390 x 844); see "Updating th
 ## Games
 | Mode | Folder | Notes |
 |---|---|---|
-| Four Kings | `lib/games/kings_cup/` | Riffle shuffle, 3D card flip, king meter, editable card rules, house rules from Jacks, Question Master tracking |
+| Four Kings | `lib/games/kings_cup/` | Riffle shuffle with sound, 3D card flip, king meter, editable card rules (Hot Seat, Give Three, Story Time, Drive, Thumb Master...), house rules from Jacks, Thumb and Question Master tracking |
 | One of a Kind | `lib/games/unique_answer/` | Host + timer (10/15/20/30s), category and difficulty filters, elimination, final-two "don't match the host" rule |
 | Charades | `lib/games/charades/` | 5 word decks, 45/60/90s rounds, Got it / Pass, actor rotation |
 | Imposter | `lib/games/imposter/` | Pass-the-phone secret word, 1 or 2 imposters, 7 categories, optional category hint for the imposter |
-| Dial It In | `lib/games/dial/` | Clue giver sees a hidden target on a 40-scale deck; team drags the needle; 4/3/2 point bands |
+| Dial It In | `lib/games/dial/` | Half-moon pixel dial; scale deck or make-your-own mode (clue giver names both ends and sets the target); 4/3/2 point wedges |
 | Mafia | `lib/games/mafia/` | Narrator-free: secret roles, every living player taps at night, Doctor and Detective, day vote, 5+ names |
 | Fishbowl | `lib/games/fishbowl/` | Everyone adds secret slips, two teams, three rounds (describe, one word, act), timed turns, leftover time carries over |
 | Paranoia | `lib/games/paranoia/` | Pass-the-phone secret question, pick a name, penalty / coin flip / mystery |
-| Horse Racing | `lib/games/horse_racing/` | Per-player bets, 7 checkpoint side cards, auto-run, payout summary |
+| Horse Racing | `lib/games/horse_racing/` | Each player picks a horse, 7 setback cards that flip when the leader reaches them, auto-run |
 | Ride the Bus | `lib/games/ride_the_bus/` | Red/black, higher/lower, inside/outside, suit; miss = penalty and restart |
 | Hot Potato Bomb | `lib/games/hot_potato/` | Hidden 10 to 45s fuse, ticking speeds up, 44 categories |
 
-Add a game: create `lib/games/<name>/`, then register it in `lib/games/registry.dart`.
+Every game screen gets a pause button (resume, how to play, sound settings, exit); timers freeze while it is open. Add a game: create `lib/games/<name>/`, then register it in `lib/games/registry.dart`.
 
 ## One phone, no setup
 

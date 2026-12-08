@@ -18,58 +18,7 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _Section('SOUND'),
-          _ToggleRow(
-            label: 'Sound effects',
-            value: app.sound,
-            onChanged: (v) {
-              app.setSound(v);
-              if (v) Fx.correct();
-            },
-          ),
-          AnimatedSize(
-            duration: Motion.medium,
-            curve: Motion.enter,
-            child: app.sound
-                ? Column(
-                    children: [
-                      const SizedBox(height: 10),
-                      _VolumeRow(value: app.volume, onChanged: app.setVolume),
-                      const SizedBox(height: 10),
-                      _ToggleRow(
-                        label: 'Countdown ticks',
-                        hint: 'Beeps in the last seconds of a timer',
-                        value: app.ticks,
-                        onChanged: app.setTicks,
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: PixelButton(
-                              label: 'Test',
-                              size: 11,
-                              expand: true,
-                              color: pal.secondary,
-                              onTap: Fx.win,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  )
-                : const SizedBox(width: double.infinity),
-          ),
-          _Section('FEEL'),
-          _ToggleRow(
-            label: 'Haptics',
-            hint: 'Buzz on taps, flips and timers',
-            value: app.haptics,
-            onChanged: (v) {
-              app.setHaptics(v);
-              if (v) Fx.flip();
-            },
-          ),
+          const SoundSettings(),
           _Section('LOOK'),
           PixelButton(label: 'Style: ${pal.name}', size: 11, expand: true, color: pal.accent, onTap: app.cyclePalette),
           const SizedBox(height: 24),
@@ -80,6 +29,74 @@ class SettingsScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Sound and haptics controls, shared by Settings and the in-game pause menu.
+class SoundSettings extends StatelessWidget {
+  const SoundSettings({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final pal = app.palette;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Section('SOUND'),
+        _ToggleRow(
+          label: 'Sound effects',
+          value: app.sound,
+          onChanged: (v) {
+            app.setSound(v);
+            if (v) Fx.correct();
+          },
+        ),
+        AnimatedSize(
+          duration: Motion.medium,
+          curve: Motion.enter,
+          child: app.sound
+              ? Column(
+                  children: [
+                    const SizedBox(height: 10),
+                    _VolumeRow(value: app.volume, onChanged: app.setVolume),
+                    const SizedBox(height: 10),
+                    _ToggleRow(
+                      label: 'Countdown ticks',
+                      hint: 'Beeps in the last seconds of a timer',
+                      value: app.ticks,
+                      onChanged: app.setTicks,
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: PixelButton(
+                            label: 'Test',
+                            size: 11,
+                            expand: true,
+                            color: pal.secondary,
+                            onTap: Fx.win,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                )
+              : const SizedBox(width: double.infinity),
+        ),
+        _Section('FEEL'),
+        _ToggleRow(
+          label: 'Haptics',
+          hint: 'Buzz on taps, flips and timers',
+          value: app.haptics,
+          onChanged: (v) {
+            app.setHaptics(v);
+            if (v) Fx.flip();
+          },
+        ),
+      ],
     );
   }
 }

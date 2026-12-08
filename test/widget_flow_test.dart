@@ -123,7 +123,8 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     await tester.tap(find.byIcon(Icons.menu_book));
     await tester.pumpAndSettle();
-    expect(find.text('CLAP CHAIN'), findsOneWidget);
+    expect(find.text('HOT SEAT'), findsOneWidget);
+    expect(find.text('STORY TIME'), findsOneWidget);
     await unmount(tester);
   });
 
@@ -309,8 +310,30 @@ void main() {
     await unmount(tester);
   });
 
+  testWidgets('Dial It In: custom dial, players guess', (tester) async {
+    await pumpApp(tester, open: 'dial');
+    await tapText(tester, 'MAKE YOUR OWN DIAL');
+    await tapText(tester, 'SHOW ME');
+    expect(find.text('MAKE YOUR DIAL'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('dial-left')), 'Mild');
+    await tester.enterText(find.byKey(const Key('dial-right')), 'Spicy');
+    await tester.pump();
+    // Turn the dial hard left to set the target, then guess the same spot.
+    await tester.tapAt(tester.getBottomLeft(find.byKey(const Key('dial-bar'))) + const Offset(4, -4));
+    await tester.pump();
+    await tapText(tester, 'HIDE IT, TEAM GUESSES');
+    expect(find.text('< Mild'), findsOneWidget);
+    expect(find.text('Spicy >'), findsOneWidget);
+    await tester.tapAt(tester.getBottomLeft(find.byKey(const Key('dial-bar'))) + const Offset(4, -4));
+    await tester.pump();
+    await tapText(tester, 'LOCK IT IN');
+    expect(find.text('BULLSEYE!'), findsOneWidget);
+    await unmount(tester);
+  });
+
   testWidgets('Dial It In: clue, drag, lock in, score', (tester) async {
     await pumpApp(tester, open: 'dial');
+    await tapText(tester, 'USE THE SCALE DECK');
     expect(find.text('DEEZ'), findsOneWidget);
     await tapText(tester, 'SHOW ME');
     expect(find.text('THE TARGET IS HERE'), findsOneWidget);
@@ -415,12 +438,32 @@ void main() {
     });
   }
 
-  testWidgets('in-game ? opens how to play', (tester) async {
+  testWidgets('pause menu opens how to play', (tester) async {
     await pumpApp(tester, open: 'kings_cup');
-    await tester.tap(find.byIcon(Icons.question_mark));
+    await tester.tap(find.byIcon(Icons.pause));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('PAUSED'), findsOneWidget);
+    expect(find.text('Sound effects'), findsOneWidget);
+    await tapText(tester, 'HOW TO PLAY');
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('PAUSED'), findsNothing);
     expect(find.text('HOW TO PLAY'), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('pause freezes the Hot Potato fuse and exit leaves the game', (tester) async {
+    await pumpApp(tester, open: 'hot_potato');
+    await tapText(tester, 'LIGHT IT');
+    await tester.tap(find.byIcon(Icons.pause));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    // Longer than any fuse: still no boom while paused.
+    await tester.pump(const Duration(seconds: 60));
+    expect(find.text('PAUSED'), findsOneWidget);
+    await tapText(tester, 'EXIT GAME');
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(find.text('PARTY PARTY'), findsOneWidget);
     await unmount(tester);
   });
 
@@ -453,7 +496,7 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     await tester.tap(find.byIcon(Icons.menu_book));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('CLAP CHAIN'));
+    await tester.tap(find.text('HOT SEAT'));
     await tester.pump(const Duration(milliseconds: 100));
     // Mid-transition: dialog is on its way in.
     expect(find.text('RULE NAME'), findsOneWidget);

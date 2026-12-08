@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../app_state.dart';
 import '../../services/fx.dart';
 import '../../theme/palette.dart';
+import '../../widgets/pause_menu.dart';
 import '../../widgets/pixel_ui.dart';
 import '../how_to_play.dart';
 import '../../widgets/sprites.dart';
@@ -47,6 +48,7 @@ class _HotPotatoScreenState extends State<HotPotatoScreen> {
     setState(() => _phase = _Phase.lit);
     _timer?.cancel();
     _timer = Timer.periodic(_step, (_) {
+      if (GamePause.isPaused) return;
       final e = _elapsed += _step;
       if (_round!.exploded(e)) {
         _timer?.cancel();
@@ -147,7 +149,7 @@ class _HotPotatoScreenState extends State<HotPotatoScreen> {
         child: PixelSprite(
           Sprites.bomb,
           pixel: 16,
-          tint: _phase == _Phase.lit && _flash ? {'K': pal.primary} : null,
+          tint: _phase == _Phase.lit && _flash ? {'D': pal.primary} : null,
         ),
       ),
     );

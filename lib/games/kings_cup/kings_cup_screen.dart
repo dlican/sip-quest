@@ -106,7 +106,10 @@ class _KingsCupScreenState extends State<KingsCupScreen> {
               child: LayoutBuilder(
                 builder: (context, box) {
                   final w = min(box.maxWidth * 0.62, box.maxHeight * 0.92 * kCardRatio);
+                  // Tap the deck or card to draw; there's no Draw button, which
+                  // leaves more room for the card.
                   return GestureDetector(
+                    key: const Key('kings-deck'),
                     behavior: HitTestBehavior.opaque,
                     onTap: g.status == KingsCupStatus.playing ? _draw : null,
                     child: Center(
@@ -121,15 +124,10 @@ class _KingsCupScreenState extends State<KingsCupScreen> {
               ),
             ),
             _RulePanel(game: g, shuffling: _shuffling, onWriteRule: _writeRule),
-            const SizedBox(height: 12),
-            if (g.status == KingsCupStatus.playing)
-              PixelButton(
-                label: _shuffling ? 'Shuffling...' : (g.current == null ? 'Draw first card' : 'Draw'),
-                expand: true,
-                onTap: _shuffling ? null : _draw,
-              )
-            else
+            if (g.status != KingsCupStatus.playing) ...[
+              const SizedBox(height: 12),
               PixelButton(label: 'New game', expand: true, color: pal.secondary, onTap: () => setState(_newGame)),
+            ],
           ],
         ),
       ),

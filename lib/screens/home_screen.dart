@@ -78,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           const SizedBox(height: 14),
           Center(
             child: Text('PARTY PARTY',
-                style: PixelFonts.title(pal.primary, size: 28).copyWith(
+                style: PixelFonts.logo(pal.primary, size: 28).copyWith(
                   shadows: [Shadow(color: pal.secondary, offset: const Offset(3, 3))],
                 )),
           ),

@@ -17,8 +17,12 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-LANGS = ['es', 'fr', 'de', 'pt']
-NAMES = {'es': 'Spanish', 'fr': 'French', 'de': 'German', 'pt': 'Portuguese (Brazil)'}
+LANGS = ['es', 'fr', 'de', 'pt', 'ru', 'zh', 'ja', 'ko', 'vi', 'hi', 'ur']
+NAMES = {
+    'es': 'Spanish', 'fr': 'French', 'de': 'German', 'pt': 'Portuguese (Brazil)',
+    'ru': 'Russian', 'zh': 'Chinese (Simplified)', 'ja': 'Japanese', 'ko': 'Korean',
+    'vi': 'Vietnamese', 'hi': 'Hindi', 'ur': 'Urdu',
+}
 
 
 def load(lang):
@@ -36,13 +40,17 @@ def save(lang, data):
 PLACEHOLDER = re.compile(r'\{\w+\}')
 
 
-def check(key, text):
+# Chinese packs far more meaning per character, so length says little there.
+NO_RATIO = {'zh', 'ja', 'ko'}
+
+
+def check(key, text, lang=''):
     """Catches a batch that drifted out of line with the numbered keys."""
     problems = []
     if sorted(PLACEHOLDER.findall(key)) != sorted(PLACEHOLDER.findall(text)):
         problems.append('placeholders differ')
     ratio = len(text) / max(len(key), 1)
-    if len(key) > 12 and not 0.45 <= ratio <= 2.6:
+    if lang not in NO_RATIO and len(key) > 12 and not 0.45 <= ratio <= 2.6:
         problems.append(f'length ratio {ratio:.1f}')
     return problems
 
@@ -60,7 +68,7 @@ def add(lang, keys_path, batches):
             if not idx.isdigit() or not text:
                 sys.exit(f'{b}:{n}: expected "<index>\\t<text>"')
             key, text = keys[int(idx)], text.replace('\\n', '\n')
-            for p in check(key, text):
+            for p in check(key, text, lang):
                 bad += 1
                 print(f'{b}:{n}: {p}\n  {key!r}\n  {text!r}')
             data[key] = text

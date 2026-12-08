@@ -35,3 +35,18 @@ flutter:
     - family: VT323
       fonts:
         - asset: assets/fonts/VT323-Regular.ttf
+    # Fallbacks for scripts the pixel fonts above don't have (OFL licences in
+    # assets/fonts/licenses): Cyrillic, and Chinese, Japanese and Korean (cut
+    # down to the characters the app uses by tool/subset_fonts.py).
+    - family: PixelifySans
+      fonts:
+        - asset: assets/fonts/PixelifySans.ttf
+    - family: FusionPixel
+      fonts:
+        - asset: assets/fonts/FusionPixel-zh.ttf
+    - family: FusionPixelJa
+      fonts:
+        - asset: assets/fonts/FusionPixel-ja.ttf
+    - family: FusionPixelKo
+      fonts:
+        - asset: assets/fonts/FusionPixel-ko.ttf

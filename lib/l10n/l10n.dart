@@ -5,11 +5,18 @@ import '../games/cards.dart';
 import 'de.dart';
 import 'es.dart';
 import 'fr.dart';
+import 'hi.dart';
+import 'ja.dart';
+import 'ko.dart';
 import 'pt.dart';
+import 'ru.dart';
+import 'ur.dart';
+import 'vi.dart';
+import 'zh.dart';
 
 /// Languages the app speaks. English is the source text in the code; every
 /// other language maps that exact English text to its translation.
-const supportedLanguages = ['en', 'es', 'fr', 'de', 'pt'];
+const supportedLanguages = ['en', 'es', 'fr', 'de', 'pt', 'ru', 'zh', 'ja', 'ko', 'vi', 'hi', 'ur'];
 
 /// Each language's name, written in that language.
 const languageNames = {
@@ -18,6 +25,13 @@ const languageNames = {
   'fr': 'Français',
   'de': 'Deutsch',
   'pt': 'Português',
+  'ru': 'Русский',
+  'zh': '中文',
+  'ja': '日本語',
+  'ko': '한국어',
+  'vi': 'Tiếng Việt',
+  'hi': 'हिन्दी',
+  'ur': 'اردو',
 };
 
 const Map<String, Map<String, String>> translations = {
@@ -25,6 +39,13 @@ const Map<String, Map<String, String>> translations = {
   'fr': fr,
   'de': de,
   'pt': pt,
+  'ru': ru,
+  'zh': zh,
+  'ja': ja,
+  'ko': ko,
+  'vi': vi,
+  'hi': hi,
+  'ur': ur,
 };
 
 /// [english] in [lang], with `{name}` placeholders filled from [args].

@@ -1169,6 +1169,7 @@ const Map<String, String> fr = {
   'Red or black?': 'Rouge ou noir ?',
   'Referee': 'Arbitre',
   'Remote control': 'Télécommande',
+  'Remove {name}': 'Retirer {name}',
   'Resume': 'Reprendre',
   'Reveal the imposter': 'Révéler l\'imposteur',
   'Reveal together. Anyone who matched someone else is out.': 'Dévoilez tous ensemble. Ceux qui ont la même réponse qu\'un autre sont éliminés.',

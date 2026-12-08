@@ -224,8 +224,56 @@ class SipPalette {
 
 /// Text styles. Titles use a chunky 8-bit font, body copy uses a taller
 /// terminal font so longer rule text stays readable on a phone.
+///
+/// Other scripts: Cyrillic falls back to Pixelify Sans; Chinese, Japanese
+/// and Korean use Fusion Pixel (cut down to the app's characters); Hindi and
+/// Urdu use the phone's own fonts. The 8-bit title font only has Latin and
+/// Cyrillic, and other scripts look tiny at its sizes, so for those languages
+/// titles switch to the script's own font, bigger.
 class PixelFonts {
-  static TextStyle title(Color color, {double size = 14}) => TextStyle(
+  static String _lang = 'en';
+
+  /// Fusion Pixel cut for each CJK language, so kanji/hanzi get the right
+  /// regional glyph shapes.
+  static const _cjk = {'zh': 'FusionPixel', 'ja': 'FusionPixelJa', 'ko': 'FusionPixelKo'};
+
+  /// Languages whose titles don't use the 8-bit title font.
+  static const _ownTitleFont = {'zh', 'ja', 'ko', 'hi', 'ur', 'vi'};
+
+  /// Call when the app's language changes.
+  static void useLanguage(String lang) => _lang = lang;
+
+  static List<String> get _fallback => [
+        'PixelifySans',
+        ?_cjk[_lang],
+        for (final f in _cjk.values)
+          if (f != _cjk[_lang]) f,
+      ];
+
+  /// Extra line height for the current language. Devanagari and Nastaliq
+  /// stack marks far above and below the line, so they need room to breathe.
+  static double get _lineBoost => switch (_lang) {
+        'ur' => 0.7,
+        'hi' => 0.4,
+        'vi' => 0.25,
+        'zh' || 'ja' || 'ko' => 0.15,
+        _ => 0,
+      };
+
+  static TextStyle title(Color color, {double size = 14}) {
+    final own = _ownTitleFont.contains(_lang);
+    return TextStyle(
+      fontFamily: own ? (_cjk[_lang] ?? 'VT323') : 'PressStart2P',
+      fontFamilyFallback: _fallback,
+      fontSize: own ? size * 1.5 : size,
+      color: color,
+      height: 1.5 + _lineBoost,
+      letterSpacing: own ? 0 : 0.5,
+    );
+  }
+
+  /// The PARTY PARTY / YFT GAMING wordmarks: always the 8-bit font.
+  static TextStyle logo(Color color, {double size = 14}) => TextStyle(
         fontFamily: 'PressStart2P',
         fontSize: size,
         color: color,
@@ -235,8 +283,9 @@ class PixelFonts {
 
   static TextStyle body(Color color, {double size = 24}) => TextStyle(
         fontFamily: 'VT323',
+        fontFamilyFallback: _fallback,
         fontSize: size,
         color: color,
-        height: 1.1,
+        height: 1.1 + _lineBoost,
       );
 }

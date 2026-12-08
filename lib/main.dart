@@ -45,6 +45,7 @@ class PartyPartyApp extends StatelessWidget {
       state: state,
       child: Builder(builder: (context) {
         final pal = context.pal;
+        PixelFonts.useLanguage(state.language);
         return MaterialApp(
           title: 'Party Party',
           debugShowCheckedModeBanner: false,

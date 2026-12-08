@@ -4,7 +4,6 @@ import '../app_state.dart';
 import '../theme/palette.dart';
 import '../widgets/pixel_ui.dart';
 import '../widgets/sprites.dart';
-import 'feedback_screen.dart';
 import '../l10n/l10n.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -23,7 +22,7 @@ class AboutScreen extends StatelessWidget {
           Center(
             child: Text(
               'YFT GAMING',
-              style: PixelFonts.title(pal.primary, size: 22).copyWith(
+              style: PixelFonts.logo(pal.primary, size: 22).copyWith(
                 shadows: [Shadow(color: pal.secondary, offset: const Offset(3, 3))],
               ),
             ),
@@ -54,14 +53,6 @@ class AboutScreen extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 16),
-          PixelButton(
-            label: 'Send feedback',
-            expand: true,
-            size: 11,
-            color: pal.secondary,
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const FeedbackScreen())),
           ),
           const SizedBox(height: 16),
           Text(

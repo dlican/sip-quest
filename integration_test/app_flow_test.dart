@@ -8,6 +8,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:sip_quest/app_state.dart';
 import 'package:sip_quest/main.dart';
 import 'package:sip_quest/services/fx.dart';
+import 'package:sip_quest/theme/palette.dart';
 import 'package:sip_quest/widgets/backdrop.dart';
 
 Future<void> wait(WidgetTester tester, Duration d) async {
@@ -58,7 +59,7 @@ void main() {
     expect(find.text('NAMES: 4'), findsOneWidget);
 
     // Switch style and back to the default.
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < SipPalette.all.length; i++) {
       await tester.tap(find.textContaining('STYLE:'));
       await wait(tester, const Duration(milliseconds: 400));
     }
@@ -67,9 +68,9 @@ void main() {
     // Four Kings: shuffle, draw a few.
     await tap(tester, 'FOUR KINGS', scroll: true);
     await wait(tester, const Duration(seconds: 3));
-    await tap(tester, 'DRAW FIRST CARD');
-    for (var i = 0; i < 4; i++) {
-      await tap(tester, 'DRAW');
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(find.byKey(const Key('kings-deck')));
+      await wait(tester, const Duration(milliseconds: 700));
     }
     expect(find.text('47'), findsOneWidget);
     await back(tester);

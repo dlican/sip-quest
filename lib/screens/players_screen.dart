@@ -205,7 +205,7 @@ class _PlayerRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final pal = context.pal;
     return PixelBox(
-      padding: const EdgeInsets.fromLTRB(4, 4, 14, 4),
+      padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
       child: Row(
         children: [
           ReorderableDragStartListener(
@@ -227,11 +227,20 @@ class _PlayerRow extends StatelessWidget {
           Expanded(
             child: Text(name, style: PixelFonts.body(pal.text, size: 28)),
           ),
-          GestureDetector(
-            onTap: onRemove,
-            child: Padding(
-              padding: const EdgeInsets.all(6),
-              child: Text('X', style: PixelFonts.title(pal.primary, size: 14)),
+          // A full 44px target: before, only the X glyph itself took taps,
+          // which was easy to miss with the keyboard up.
+          Semantics(
+            button: true,
+            label: tr(context, 'Remove {name}', {'name': name}),
+            child: GestureDetector(
+              key: Key('remove-$name'),
+              behavior: HitTestBehavior.opaque,
+              onTap: onRemove,
+              child: SizedBox(
+                width: 44,
+                height: 44,
+                child: Center(child: Text('X', style: PixelFonts.title(pal.primary, size: 14))),
+              ),
             ),
           ),
         ],

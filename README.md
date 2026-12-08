@@ -42,6 +42,8 @@ Media is captured from the web build at phone size (390 x 844); see "Updating th
 | Ride the Bus | `lib/games/ride_the_bus/` | Red/black, higher/lower, inside/outside, suit; miss = penalty and restart |
 | Hot Potato Bomb | `lib/games/hot_potato/` | Hidden 10 to 45s fuse, ticking speeds up, 44 categories |
 
+**Languages:** English, Spanish, French, German, Portuguese (Brazil), Russian, Chinese (Simplified), Japanese, Korean, Vietnamese, Hindi and Urdu (right to left). The app follows the phone's language; Settings can override it. Text is keyed by its English source: translations live in `tool/l10n/<lang>.json`, `python3 tool/gen_l10n.py dart` builds `lib/l10n/`, `test/l10n_test.dart` fails on any missing string or placeholder, and `tool/subset_fonts.py` rebuilds the cut-down CJK pixel fonts.
+
 Every game screen gets a pause button (resume, how to play, sound settings, exit); timers freeze while it is open. Add a game: create `lib/games/<name>/`, then register it in `lib/games/registry.dart`.
 
 ## One phone, no setup

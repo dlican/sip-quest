@@ -107,13 +107,21 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester, open: 'kings_cup');
-    expect(find.text('SHUFFLING...'), findsOneWidget);
+    expect(find.text('Shuffling the deck...'), findsOneWidget);
+    // No Draw button: tapping the deck draws.
+    expect(find.text('DRAW'), findsNothing);
     await tester.pump(const Duration(seconds: 3));
-    await tapText(tester, 'DRAW FIRST CARD');
+    Future<void> draw() async {
+      await tester.tap(find.byKey(const Key('kings-deck')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 700));
+    }
+
+    await draw();
     expect(find.text('51'), findsOneWidget);
     expect(find.text('Sam'), findsOneWidget); // up next
     for (var i = 0; i < 5; i++) {
-      await tapText(tester, 'DRAW');
+      await draw();
     }
     expect(find.text('46'), findsOneWidget);
     await unmount(tester);
@@ -550,6 +558,20 @@ void main() {
     await tester.tap(find.text('X').first);
     await tester.pump();
     expect(Fx.last, Sfx.pass);
+  });
+
+  testWidgets('remove works while the keyboard is up', (tester) async {
+    await pumpApp(tester, names: const ['Deez', 'Sam']);
+    await tapText(tester, 'NAMES: 2');
+    await tester.tap(find.byType(TextField));
+    // The keyboard takes the bottom ~40% of the screen.
+    tester.view.viewInsets = const FakeViewPadding(bottom: 900);
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pump(const Duration(milliseconds: 300));
+    // Tap near the X, not dead on the letter.
+    await tester.tapAt(tester.getCenter(find.text('X').first) + const Offset(10, 8));
+    await tester.pump();
+    expect(find.text('Deez'), findsNothing);
   });
 
   testWidgets('settings style picker lists every style', (tester) async {

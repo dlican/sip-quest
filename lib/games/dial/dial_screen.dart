@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_state.dart';
@@ -221,19 +222,10 @@ class _DialScreenState extends State<DialScreen> {
         ),
         const SizedBox(height: 12),
         Text(
-          'Turn the dial to set the target, then give a clue out loud.',
+          'Drag the dial to put the target where you want it, then give a clue out loud.',
           style: PixelFonts.body(pal.text),
         ),
         const SizedBox(height: 16),
-        PixelButton(
-          label: 'Random spot',
-          expand: true,
-          size: 11,
-          color: pal.panel,
-          textColor: pal.text,
-          onTap: () => setState(() => _customTarget = DialRound.randomTarget().toDouble()),
-        ),
-        const SizedBox(height: 10),
         PixelButton(label: 'Hide it, team guesses', expand: true, onTap: _hide),
       ],
     );
@@ -324,19 +316,38 @@ class PixelDial extends StatelessWidget {
             // Pivot sits on the bottom edge, in the middle.
             final size = Size(w, w / 2 + w * 0.04);
             final pivot = Offset(w / 2, w / 2);
+            // The value the needle (or target, while setting it) sits at now.
+            var current = guess ?? target?.toDouble();
             void turn(Offset p) {
               final d = p - pivot;
               // Below the pivot counts as the nearest end.
               final angle = d.dy > 0 ? (d.dx < 0 ? pi : 0.0) : atan2(-d.dy, d.dx);
-              onChanged?.call(((1 - angle / pi) * 100).clamp(0, 100).toDouble());
+              final v = ((1 - angle / pi) * 100).clamp(0, 100).toDouble();
+              // A click and a haptic tick every two steps, like a real dial.
+              if (current == null || (v / 2).floor() != (current! / 2).floor()) Fx.dial();
+              current = v;
+              onChanged?.call(v);
             }
 
-            return GestureDetector(
+            final dial = CustomPaint(size: size, painter: _DialPainter(pal, target, guess));
+            if (onChanged == null) return KeyedSubtree(key: const Key('dial-bar'), child: dial);
+            // Claim the finger straight away so a page scroll never steals the drag.
+            return Listener(
               key: const Key('dial-bar'),
               behavior: HitTestBehavior.opaque,
-              onTapDown: onChanged == null ? null : (d) => turn(d.localPosition),
-              onPanUpdate: onChanged == null ? null : (d) => turn(d.localPosition),
-              child: CustomPaint(size: size, painter: _DialPainter(pal, target, guess)),
+              onPointerDown: (e) => turn(e.localPosition),
+              onPointerMove: (e) => turn(e.localPosition),
+              onPointerUp: (_) => Fx.play(Sfx.select),
+              child: RawGestureDetector(
+                behavior: HitTestBehavior.opaque,
+                gestures: {
+                  EagerGestureRecognizer: GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
+                    EagerGestureRecognizer.new,
+                    (_) {},
+                  ),
+                },
+                child: dial,
+              ),
             );
           },
         ),

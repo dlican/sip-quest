@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../services/fx.dart';
 import '../theme/palette.dart';
+import 'backdrop.dart';
 import 'motion.dart';
 import 'pause_menu.dart';
 
@@ -236,6 +237,7 @@ class PixelScaffold extends StatelessWidget {
       body: Stack(
         children: [
           Positioned.fill(child: CustomPaint(painter: _GridPainter(pal))),
+          Positioned.fill(child: StyleBackdrop(palette: pal)),
           if (fullBleed)
             Positioned.fill(child: body)
           else

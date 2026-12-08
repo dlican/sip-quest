@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sip_quest/app_state.dart';
 import 'package:sip_quest/games/registry.dart';
 import 'package:sip_quest/main.dart';
+import 'package:sip_quest/services/fx.dart';
 import 'package:sip_quest/theme/palette.dart';
 import 'package:sip_quest/widgets/pixel_ui.dart';
 
@@ -319,7 +320,19 @@ void main() {
     await tester.enterText(find.byKey(const Key('dial-right')), 'Spicy');
     await tester.pump();
     // Turn the dial hard left to set the target, then guess the same spot.
-    await tester.tapAt(tester.getBottomLeft(find.byKey(const Key('dial-bar'))) + const Offset(4, -4));
+    // Drag the dial all the way left to set the target; it clicks as it turns.
+    final bar = find.byKey(const Key('dial-bar'));
+    final g = await tester.startGesture(tester.getCenter(bar) - const Offset(0, 20));
+    final clicks = <Sfx?>[];
+    for (var i = 0; i < 12; i++) {
+      await g.moveBy(const Offset(-20, 10));
+      clicks.add(Fx.last);
+      await tester.pump();
+    }
+    expect(clicks, contains(Sfx.spin));
+    await g.up();
+    await tester.pump();
+    await tester.tapAt(tester.getBottomLeft(bar) + const Offset(4, -4));
     await tester.pump();
     await tapText(tester, 'HIDE IT, TEAM GUESSES');
     expect(find.text('< Mild'), findsOneWidget);

@@ -152,6 +152,12 @@ class Fx {
     _buzz(HapticFeedback.mediumImpact);
   }
 
+  /// A detent click while turning a dial.
+  static void dial() {
+    play(Sfx.spin);
+    _buzz(HapticFeedback.selectionClick);
+  }
+
   /// One riffle of the deck.
   static void shuffle() {
     play(Sfx.shuffle);

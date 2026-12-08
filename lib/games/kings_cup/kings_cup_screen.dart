@@ -177,15 +177,39 @@ class _TurnBanner extends StatelessWidget {
   }
 }
 
-class _RulePanel extends StatelessWidget {
+/// The rule for the card just drawn. It keeps one fixed height so the card
+/// above never resizes; longer rules scroll inside it.
+class _RulePanel extends StatefulWidget {
   const _RulePanel({required this.game, required this.shuffling, required this.onWriteRule});
   final KingsCupGame game;
   final bool shuffling;
   final VoidCallback onWriteRule;
 
   @override
+  State<_RulePanel> createState() => _RulePanelState();
+}
+
+class _RulePanelState extends State<_RulePanel> {
+  final _scroll = ScrollController();
+  int _shown = -1;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final pal = context.pal;
+    final game = widget.game;
+    final shuffling = widget.shuffling;
+    final onWriteRule = widget.onWriteRule;
+    // Each new card starts at the top of its rule.
+    if (_shown != game.drawn.length) {
+      _shown = game.drawn.length;
+      if (_scroll.hasClients) _scroll.jumpTo(0);
+    }
     final c = game.current;
 
     late final Widget content;
@@ -242,34 +266,45 @@ class _RulePanel extends StatelessWidget {
       );
     }
 
+    final height = (MediaQuery.sizeOf(context).height * 0.22).clamp(140.0, 220.0);
     return PixelBox(
-      child: AnimatedSize(
-        duration: Motion.medium,
-        curve: Motion.enter,
-        alignment: Alignment.topCenter,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AnimatedSwitcher(
-              duration: Motion.medium,
-              switchInCurve: Motion.enter,
-              switchOutCurve: Motion.exit,
-              layoutBuilder: (cur, prev) => Stack(alignment: Alignment.topLeft, children: [...prev, ?cur]),
-              transitionBuilder: (c, a) => FadeTransition(
-                opacity: a,
-                child: SlideTransition(
-                  position: Tween(begin: const Offset(0, 0.15), end: Offset.zero).animate(a),
-                  child: c,
+      padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
+      child: SizedBox(
+        height: height,
+        child: RawScrollbar(
+          controller: _scroll,
+          thumbVisibility: true,
+          thumbColor: pal.textDim,
+          thickness: 4,
+          radius: Radius.zero,
+          child: SingleChildScrollView(
+            controller: _scroll,
+            padding: const EdgeInsets.only(right: 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AnimatedSwitcher(
+                  duration: Motion.medium,
+                  switchInCurve: Motion.enter,
+                  switchOutCurve: Motion.exit,
+                  layoutBuilder: (cur, prev) => Stack(alignment: Alignment.topLeft, children: [...prev, ?cur]),
+                  transitionBuilder: (c, a) => FadeTransition(
+                    opacity: a,
+                    child: SlideTransition(
+                      position: Tween(begin: const Offset(0, 0.15), end: Offset.zero).animate(a),
+                      child: c,
+                    ),
+                  ),
+                  child: KeyedSubtree(key: ValueKey('${game.drawn.length}${game.status}$shuffling'), child: content),
                 ),
-              ),
-              child: KeyedSubtree(key: ValueKey('${game.drawn.length}${game.status}$shuffling'), child: content),
+                if (game.houseRules.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Text('HOUSE RULES', style: PixelFonts.title(pal.textDim, size: 9)),
+                  for (final r in game.houseRules) Text('* $r', style: PixelFonts.body(pal.secondary, size: 22)),
+                ],
+              ],
             ),
-            if (game.houseRules.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              Text('HOUSE RULES', style: PixelFonts.title(pal.textDim, size: 9)),
-              for (final r in game.houseRules) Text('* $r', style: PixelFonts.body(pal.secondary, size: 22)),
-            ],
-          ],
+          ),
         ),
       ),
     );

@@ -3,11 +3,14 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:sip_quest/services/fx.dart';
+import 'package:sip_quest/widgets/backdrop.dart';
 
 /// Load the real pixel fonts so layout tests measure text like the device does.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // No audio or sensor plugins in widget tests.
   Fx.hardware = false;
+  // Still backgrounds, so pumpAndSettle can settle.
+  StyleBackdrop.animate = false;
   Future<void> load(String family, String path) async {
     final bytes = File(path).readAsBytesSync();
     final loader = FontLoader(family)

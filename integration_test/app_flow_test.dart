@@ -8,6 +8,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:sip_quest/app_state.dart';
 import 'package:sip_quest/main.dart';
 import 'package:sip_quest/services/fx.dart';
+import 'package:sip_quest/widgets/backdrop.dart';
 
 Future<void> wait(WidgetTester tester, Duration d) async {
   final end = DateTime.now().add(d);
@@ -37,6 +38,8 @@ void main() {
   // CI runs this on flutter-tester, which has no audio or sensor plugins.
   // On a real phone they stay on.
   Fx.hardware = !Platform.environment.containsKey('FLUTTER_TEST');
+  // Still backgrounds, so pumpAndSettle can settle.
+  StyleBackdrop.animate = false;
 
   testWidgets('basic flow across games', (tester) async {
     await tester.pumpWidget(PartyPartyApp(state: AppState()));

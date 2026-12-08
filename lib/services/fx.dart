@@ -152,8 +152,15 @@ class Fx {
     _buzz(HapticFeedback.mediumImpact);
   }
 
-  /// A detent click while turning a dial.
+  static DateTime _lastDial = DateTime(0);
+
+  /// A detent click while turning a dial. Fast drags would ask for clicks
+  /// quicker than audio can start them, so extras are dropped rather than
+  /// queued; otherwise clicks keep trailing after the dial stops.
   static void dial() {
+    final now = DateTime.now();
+    if (now.difference(_lastDial) < const Duration(milliseconds: 70)) return;
+    _lastDial = now;
     play(Sfx.spin);
     _buzz(HapticFeedback.selectionClick);
   }

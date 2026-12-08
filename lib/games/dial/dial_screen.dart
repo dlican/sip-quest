@@ -323,8 +323,8 @@ class PixelDial extends StatelessWidget {
               // Below the pivot counts as the nearest end.
               final angle = d.dy > 0 ? (d.dx < 0 ? pi : 0.0) : atan2(-d.dy, d.dx);
               final v = ((1 - angle / pi) * 100).clamp(0, 100).toDouble();
-              // A click and a haptic tick every two steps, like a real dial.
-              if (current == null || (v / 2).floor() != (current! / 2).floor()) Fx.dial();
+              // A click and a haptic tick every few steps, like a real dial.
+              if (current == null || (v / 4).floor() != (current! / 4).floor()) Fx.dial();
               current = v;
               onChanged?.call(v);
             }

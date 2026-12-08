@@ -13,6 +13,7 @@ import '../widgets/sprites.dart';
 import 'about_screen.dart';
 import 'players_screen.dart';
 import 'settings_screen.dart';
+import '../l10n/l10n.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -82,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
           const SizedBox(height: 6),
           Center(
-            child: Text('one phone, the whole party',
+            child: Text(tr(context, 'one phone, the whole party'),
                 style: PixelFonts.body(pal.textDim, size: 24)),
           ),
           const SizedBox(height: 20),
@@ -93,7 +94,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             children: [
               Expanded(
                 child: PixelButton(
-                  label: app.players.isEmpty ? 'Names (optional)' : 'Names: ${app.players.length}',
+                  label: app.players.isEmpty
+                      ? 'Names (optional)'
+                      : tr(context, 'Names: {count}', {'count': app.players.length}),
                   size: 10,
                   expand: true,
                   color: pal.secondary,
@@ -104,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               const SizedBox(width: 8),
               Expanded(
                 child: PixelButton(
-                  label: 'Style: ${pal.name}',
+                  label: tr(context, 'Style: {style}', {'style': tr(context, pal.name)}),
                   size: 10,
                   expand: true,
                   color: pal.accent,
@@ -130,7 +133,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ],
           const SizedBox(height: 12),
           Center(
-            child: Text('Your table picks the penalty: a dare, a push-up, a silly hat.',
+            child: Text(tr(context, 'Your table picks the penalty: a dare, a push-up, a silly hat.'),
                 textAlign: TextAlign.center,
                 style: PixelFonts.body(pal.textDim, size: 20)),
           ),
@@ -184,17 +187,17 @@ class _GameTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(game.title.toUpperCase(),
+                  Text(tr(context, game.title).toUpperCase(),
                       style: PixelFonts.title(pal.accent, size: 13)),
                   const SizedBox(height: 6),
-                  Text(game.tagline, style: PixelFonts.body(pal.text, size: 22)),
+                  Text(tr(context, game.tagline), style: PixelFonts.body(pal.text, size: 22)),
                 ],
               ),
             ),
             const SizedBox(width: 6),
             Semantics(
               button: true,
-              label: 'How to play ${game.title}',
+              label: tr(context, 'How to play {game}', {'game': tr(context, game.title)}),
               child: Pressable(
                 key: Key('help-${game.id}'),
                 onTap: onHelp,

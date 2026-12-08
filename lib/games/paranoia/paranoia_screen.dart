@@ -9,6 +9,7 @@ import '../../widgets/motion.dart';
 import '../../widgets/pixel_ui.dart';
 import '../how_to_play.dart';
 import '../../widgets/sprites.dart';
+import '../../l10n/l10n.dart';
 
 const paranoiaPrompts = [
   'Who here is most likely to get arrested?',
@@ -148,12 +149,12 @@ class _ParanoiaScreenState extends State<ParanoiaScreen> with SingleTickerProvid
       const Spacer(),
       PixelSprite(Sprites.eye, pixel: 10),
       const SizedBox(height: 24),
-      Text('PASS THE PHONE TO', style: PixelFonts.title(pal.textDim, size: 11)),
+      Text(tr(context, 'PASS THE PHONE TO'), style: PixelFonts.title(pal.textDim, size: 11)),
       const SizedBox(height: 10),
-      Text(_answerer ?? 'THE PERSON\nON YOUR LEFT',
+      Text(_answerer ?? tr(context, 'THE PERSON\nON YOUR LEFT'),
           textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: _answerer == null ? 16 : 24)),
       const SizedBox(height: 10),
-      Text('Read the question in secret.\nAnswer with a name, out loud.',
+      Text(tr(context, 'Read the question in secret.\nAnswer with a name, out loud.'),
           textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
       const Spacer(),
       PixelButton(label: 'Show me', expand: true, onTap: () => setState(() => _phase = _Phase.secret)),
@@ -163,14 +164,14 @@ class _ParanoiaScreenState extends State<ParanoiaScreen> with SingleTickerProvid
   Widget _secret(BuildContext context) {
     final pal = context.pal;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(_answerer == null ? 'SHH... EYES ON YOUR OWN SCREEN' : 'SHH... ONLY $_answerer',
+      Text(_answerer == null ? tr(context, 'SHH... EYES ON YOUR OWN SCREEN') : tr(context, 'SHH... ONLY {name}', {'name': _answerer}),
           style: PixelFonts.title(pal.primary, size: 11)),
       const SizedBox(height: 18),
       PixelBox(
-        child: Text(_question, textAlign: TextAlign.center, style: PixelFonts.title(pal.text, size: 16)),
+        child: Text(tr(context, _question), textAlign: TextAlign.center, style: PixelFonts.title(pal.text, size: 16)),
       ),
       const SizedBox(height: 22),
-      Text(_named2 ? 'Say your answer out loud, then tap them:' : 'Say a name out loud. Nobody else reads this!',
+      Text(tr(context, _named2 ? 'Say your answer out loud, then tap them:' : 'Say a name out loud. Nobody else reads this!'),
           style: PixelFonts.body(pal.textDim)),
       const SizedBox(height: 12),
       if (!_named2) ...[
@@ -206,12 +207,12 @@ class _ParanoiaScreenState extends State<ParanoiaScreen> with SingleTickerProvid
     final pal = context.pal;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const Spacer(),
-      Text(_named == null ? 'WHOEVER WAS NAMED' : 'THE ANSWER WAS',
+      Text(tr(context, _named == null ? 'WHOEVER WAS NAMED' : 'THE ANSWER WAS'),
           textAlign: TextAlign.center, style: PixelFonts.title(pal.textDim, size: 11)),
       const SizedBox(height: 10),
       if (_named != null) Text(_named!, textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: 26)),
       const SizedBox(height: 18),
-      Text(_named == null ? 'Want to know the question?' : '$_named, want to know the question?',
+      Text(_named == null ? tr(context, 'Want to know the question?') : tr(context, '{name}, want to know the question?', {'name': _named}),
           textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
       const Spacer(),
       PixelButton(
@@ -263,7 +264,7 @@ class _ParanoiaScreenState extends State<ParanoiaScreen> with SingleTickerProvid
               ),
             ),
             const SizedBox(height: 30),
-            Text('HEADS = REVEAL', style: PixelFonts.title(pal.textDim, size: 10)),
+            Text(tr(context, 'HEADS = REVEAL'), style: PixelFonts.title(pal.textDim, size: 10)),
           ]);
         },
       ),
@@ -275,18 +276,18 @@ class _ParanoiaScreenState extends State<ParanoiaScreen> with SingleTickerProvid
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const Spacer(),
       if (_revealed) ...[
-        Text('THE QUESTION WAS', textAlign: TextAlign.center, style: PixelFonts.title(pal.textDim, size: 11)),
+        Text(tr(context, 'THE QUESTION WAS'), textAlign: TextAlign.center, style: PixelFonts.title(pal.textDim, size: 11)),
         const SizedBox(height: 14),
         PixelBox(
           borderColor: pal.primary,
-          child: Text(_question, textAlign: TextAlign.center, style: PixelFonts.title(pal.text, size: 16)),
+          child: Text(tr(context, _question), textAlign: TextAlign.center, style: PixelFonts.title(pal.text, size: 16)),
         ),
       ] else ...[
         PixelSprite(Sprites.eye, pixel: 10),
         const SizedBox(height: 20),
-        Text('IT STAYS A SECRET', textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: 16)),
+        Text(tr(context, 'IT STAYS A SECRET'), textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: 16)),
         const SizedBox(height: 10),
-        Text('Paranoia intensifies.', textAlign: TextAlign.center, style: PixelFonts.body(pal.textDim)),
+        Text(tr(context, 'Paranoia intensifies.'), textAlign: TextAlign.center, style: PixelFonts.body(pal.textDim)),
       ],
       const Spacer(),
       PixelButton(label: 'Next round', expand: true, onTap: _next),

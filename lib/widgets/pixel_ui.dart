@@ -6,6 +6,7 @@ import '../theme/palette.dart';
 import 'backdrop.dart';
 import 'motion.dart';
 import 'pause_menu.dart';
+import '../l10n/l10n.dart';
 
 const double kShadow = 4;
 
@@ -90,7 +91,7 @@ class _PixelButtonState extends State<PixelButton> {
       children: [
         if (widget.leading != null) ...[widget.leading!, const SizedBox(width: 10)],
         Flexible(
-          child: Text(widget.label.toUpperCase(),
+          child: Text(tr(context, widget.label).toUpperCase(),
               textAlign: TextAlign.center,
               style: PixelFonts.title(fg, size: widget.size)),
         ),
@@ -99,7 +100,7 @@ class _PixelButtonState extends State<PixelButton> {
 
     return Semantics(
       button: true,
-      label: widget.label,
+      label: tr(context, widget.label),
       child: GestureDetector(
         onTapDown: enabled ? (_) => setState(() => _down = true) : null,
         onTapCancel: enabled ? () => setState(() => _down = false) : null,
@@ -186,7 +187,7 @@ class PixelIconButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final pal = context.pal;
     return Tooltip(
-      message: tooltip ?? '',
+      message: tooltip == null ? '' : tr(context, tooltip!),
       child: Pressable(
         onTap: onTap,
         child: Container(
@@ -256,7 +257,7 @@ class PixelScaffold extends StatelessWidget {
                         ),
                       if (showBack) const SizedBox(width: 12),
                       Expanded(
-                        child: Text(title.toUpperCase(),
+                        child: Text(tr(context, title).toUpperCase(),
                             maxLines: 2,
                             style: PixelFonts.title(pal.text, size: 15)),
                       ),
@@ -390,7 +391,7 @@ class PixelChip extends StatelessWidget {
           color: bg,
           border: Border.all(color: selected ? pal.cardBlack : pal.border, width: 3),
         ),
-        child: Text(label,
+        child: Text(tr(context, label),
             style: PixelFonts.body(fg, size: 26).copyWith(
                 decoration: struck ? TextDecoration.lineThrough : null,
                 decorationThickness: 3)),

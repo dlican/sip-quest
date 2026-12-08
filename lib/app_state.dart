@@ -1,6 +1,9 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'l10n/l10n.dart';
 import 'services/fx.dart';
 import 'theme/palette.dart';
 
@@ -14,6 +17,7 @@ class AppState extends ChangeNotifier {
   double _volume = 0.8;
   bool _haptics = true;
   bool _ticks = true;
+  String? _language;
   SharedPreferences? _prefs;
 
   SipPalette get palette => _palette;
@@ -24,6 +28,13 @@ class AppState extends ChangeNotifier {
 
   /// Countdown ticks in the last seconds of timed games.
   bool get ticks => _ticks;
+
+  /// The language picked in Settings, or null to follow the phone.
+  String? get languageChoice => _language;
+
+  /// The language the app shows: the Settings choice, else the phone's
+  /// language when we speak it, else English.
+  String get language => _language ?? deviceLanguage(PlatformDispatcher.instance.locales);
 
   /// Restores saved settings. Tests skip this and use the defaults.
   Future<void> load() async {
@@ -40,6 +51,8 @@ class AppState extends ChangeNotifier {
       _volume = p.getDouble('volume') ?? _volume;
       _haptics = p.getBool('haptics') ?? _haptics;
       _ticks = p.getBool('ticks') ?? _ticks;
+      final lang = p.getString('language');
+      _language = supportedLanguages.contains(lang) ? lang : null;
     } catch (_) {
       // No storage (e.g. a browser preview): keep defaults.
     }
@@ -58,6 +71,11 @@ class AppState extends ChangeNotifier {
     p.setDouble('volume', _volume);
     p.setBool('haptics', _haptics);
     p.setBool('ticks', _ticks);
+    if (_language == null) {
+      p.remove('language');
+    } else {
+      p.setString('language', _language!);
+    }
   }
 
   void _changed() {
@@ -88,6 +106,12 @@ class AppState extends ChangeNotifier {
 
   void setHaptics(bool v) {
     _haptics = v;
+    _changed();
+  }
+
+  /// Null follows the phone's language.
+  void setLanguage(String? code) {
+    _language = code;
     _changed();
   }
 

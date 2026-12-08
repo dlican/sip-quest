@@ -12,6 +12,7 @@ import '../how_to_play.dart';
 import '../../widgets/sprites.dart';
 import '../common.dart';
 import 'hot_potato.dart';
+import '../../l10n/l10n.dart';
 
 enum _Phase { idle, lit, boom }
 
@@ -75,16 +76,15 @@ class _HotPotatoScreenState extends State<HotPotatoScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           PixelBox(
             child: Column(children: [
-              Text('CATEGORY', style: PixelFonts.title(pal.textDim, size: 10)),
+              Text(tr(context, 'CATEGORY'), style: PixelFonts.title(pal.textDim, size: 10)),
               const SizedBox(height: 8),
-              Text(_category, textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: 16)),
+              Text(tr(context, _category), textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: 16)),
             ]),
           ),
           Expanded(child: Center(child: _bomb(context))),
           ...switch (_phase) {
             _Phase.idle => [
-                Text('Name something in the category, then pass the phone. '
-                    'Nobody knows when it blows.',
+                Text(tr(context, 'Name something in the category, then pass the phone. Nobody knows when it blows.'),
                     textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
                 const SizedBox(height: 14),
                 Row(children: [
@@ -103,17 +103,17 @@ class _HotPotatoScreenState extends State<HotPotatoScreen> {
                 ]),
               ],
             _Phase.lit => [
-                Text('Say one, pass it on!', textAlign: TextAlign.center, style: PixelFonts.title(pal.text, size: 13)),
+                Text(tr(context, 'Say one, pass it on!'), textAlign: TextAlign.center, style: PixelFonts.title(pal.text, size: 13)),
                 const SizedBox(height: 14),
                 PixelButton(
-                  label: 'Passed (${_round!.passes})',
+                  label: tr(context, 'Passed ({count})', {'count': _round!.passes}),
                   expand: true,
                   color: pal.secondary,
                   onTap: () => setState(() => _round!.passes++),
                 ),
               ],
             _Phase.boom => [
-                Text('Whoever is holding the phone takes a penalty!',
+                Text(tr(context, 'Whoever is holding the phone takes a penalty!'),
                     textAlign: TextAlign.center, style: PixelFonts.body(pal.text, size: 28)),
                 const SizedBox(height: 14),
                 PixelButton(
@@ -137,7 +137,7 @@ class _HotPotatoScreenState extends State<HotPotatoScreen> {
       return Column(mainAxisSize: MainAxisSize.min, children: [
         PixelSprite(Sprites.boom, pixel: 22),
         const SizedBox(height: 12),
-        Text('BOOM!', style: PixelFonts.title(pal.primary, size: 36)),
+        Text(tr(context, 'BOOM!'), style: PixelFonts.title(pal.primary, size: 36)),
       ]);
     }
     final heat = _phase == _Phase.lit ? _round!.heat(_elapsed) : 0.0;

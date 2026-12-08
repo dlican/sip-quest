@@ -9,6 +9,7 @@ import '../games/dial/dial_screen.dart';
 import '../theme/palette.dart';
 import 'playing_card.dart';
 import 'sprites.dart';
+import '../l10n/l10n.dart';
 
 /// Looping pixel-art animations for the how-to-play sheets. Each demo draws
 /// on a fixed 280 x 160 stage that scales to the space it gets.
@@ -108,7 +109,7 @@ class DemoBubble extends StatelessWidget {
         color: pal.cardFace,
         border: Border.all(color: color ?? pal.cardBlack, width: 2),
       ),
-      child: Text(text, style: PixelFonts.body(pal.cardBlack, size: size).copyWith(height: 1)),
+      child: Text(tr(context, text), style: PixelFonts.body(pal.cardBlack, size: size).copyWith(height: 1)),
     );
   }
 }
@@ -120,7 +121,7 @@ class DemoCaption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Text(text, textAlign: TextAlign.center, style: PixelFonts.title(color ?? context.pal.accent, size: 8));
+      Text(tr(context, text), textAlign: TextAlign.center, style: PixelFonts.title(color ?? context.pal.accent, size: 8));
 }
 
 /// A card turning over: [p] 0 = back, 1 = face.
@@ -221,7 +222,7 @@ Widget charadesDemo(BuildContext context, double t) {
                 Positioned(left: 4, top: 2, child: Text('${left}s', style: PixelFonts.title(pal.text, size: 7))),
                 Center(
                   child: Text(
-                    got ? 'GOT IT!' : (passed ? 'PASS' : word),
+                    tr(context, got ? 'GOT IT!' : (passed ? 'PASS' : word)),
                     style: PixelFonts.title(got || passed ? pal.bg : pal.text, size: 10),
                   ),
                 ),

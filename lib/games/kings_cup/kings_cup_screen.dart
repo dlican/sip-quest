@@ -11,6 +11,7 @@ import '../how_to_play.dart';
 import '../../widgets/playing_card.dart';
 import '../../widgets/sprites.dart';
 import 'kings_cup_game.dart';
+import '../../l10n/l10n.dart';
 
 class KingsCupScreen extends StatefulWidget {
   const KingsCupScreen({super.key});
@@ -97,7 +98,7 @@ class _KingsCupScreenState extends State<KingsCupScreen> {
                 const Spacer(),
                 Text('${g.deck.remaining}', style: PixelFonts.title(pal.accent, size: 14)),
                 const SizedBox(width: 6),
-                Text('cards left', style: PixelFonts.body(pal.textDim, size: 22)),
+                Text(tr(context, 'cards left'), style: PixelFonts.body(pal.textDim, size: 22)),
               ],
             ),
             if (g.hasPlayers) ...[const SizedBox(height: 8), _TurnBanner(game: g)],
@@ -147,7 +148,7 @@ class _TurnBanner extends StatelessWidget {
     return Row(
       children: [
         Text(
-          game.status == KingsCupStatus.playing ? 'UP NEXT ' : 'LAST ',
+          '${tr(context, game.status == KingsCupStatus.playing ? 'UP NEXT' : 'LAST')} ',
           style: PixelFonts.title(pal.textDim, size: 10),
         ),
         Text(who ?? '', style: PixelFonts.body(pal.secondary, size: 26)),
@@ -160,12 +161,12 @@ class _TurnBanner extends StatelessWidget {
             child: Row(
               children: [
                 if (game.thumbMaster != null) ...[
-                  Text('T.M. ', style: PixelFonts.title(pal.textDim, size: 10)),
+                  Text('${tr(context, 'T.M.')} ', style: PixelFonts.title(pal.textDim, size: 10)),
                   Text(game.thumbMaster!, style: PixelFonts.body(pal.accent, size: 26)),
                 ],
                 if (game.questionMaster != null) ...[
                   if (game.thumbMaster != null) const SizedBox(width: 10),
-                  Text('Q.M. ', style: PixelFonts.title(pal.textDim, size: 10)),
+                  Text('${tr(context, 'Q.M.')} ', style: PixelFonts.title(pal.textDim, size: 10)),
                   Text(game.questionMaster!, style: PixelFonts.body(pal.accent, size: 26)),
                 ],
               ],
@@ -217,17 +218,19 @@ class _RulePanelState extends State<_RulePanel> {
       content = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('4TH KING!', style: PixelFonts.title(pal.primary, size: 18)),
+          Text(tr(context, '4TH KING!'), style: PixelFonts.title(pal.primary, size: 18)),
           const SizedBox(height: 8),
           Text(
-            '${game.currentPlayer ?? 'Whoever drew it'} takes the whole pot. Game over.',
+            tr(context, '{name} takes the whole pot. Game over.', {
+              'name': game.currentPlayer ?? tr(context, 'Whoever drew it'),
+            }),
             style: PixelFonts.body(pal.text),
           ),
         ],
       );
     } else if (c == null) {
       content = Text(
-        shuffling ? 'Shuffling the deck...' : 'Phone in the middle of the table. Tap to draw.',
+        tr(context, shuffling ? 'Shuffling the deck...' : 'Phone in the middle of the table. Tap to draw.'),
         style: PixelFonts.body(pal.text),
       );
     } else {
@@ -239,16 +242,16 @@ class _RulePanelState extends State<_RulePanel> {
             children: [
               Text(c.rankLabel, style: PixelFonts.title(pal.accent, size: 18)),
               const SizedBox(width: 12),
-              Expanded(child: Text(rule.title.toUpperCase(), style: PixelFonts.title(pal.primary, size: 15))),
+              Expanded(child: Text(tr(context, rule.title).toUpperCase(), style: PixelFonts.title(pal.primary, size: 15))),
             ],
           ),
           const SizedBox(height: 8),
-          Text(rule.description, style: PixelFonts.body(pal.text)),
+          Text(tr(context, rule.description), style: PixelFonts.body(pal.text)),
           if (c.rank == 13)
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(
-                '${4 - game.kingsDrawn} king(s) left in the deck.',
+                tr(context, '{n} king(s) left in the deck.', {'n': 4 - game.kingsDrawn}),
                 style: PixelFonts.body(pal.accent, size: 22),
               ),
             ),
@@ -260,7 +263,7 @@ class _RulePanelState extends State<_RulePanel> {
           if (game.status == KingsCupStatus.deckEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text('That was the last card!', style: PixelFonts.body(pal.accent, size: 22)),
+              child: Text(tr(context, 'That was the last card!'), style: PixelFonts.body(pal.accent, size: 22)),
             ),
         ],
       );
@@ -299,7 +302,7 @@ class _RulePanelState extends State<_RulePanel> {
                 ),
                 if (game.houseRules.isNotEmpty) ...[
                   const SizedBox(height: 10),
-                  Text('HOUSE RULES', style: PixelFonts.title(pal.textDim, size: 9)),
+                  Text(tr(context, 'HOUSE RULES'), style: PixelFonts.title(pal.textDim, size: 9)),
                   for (final r in game.houseRules) Text('* $r', style: PixelFonts.body(pal.secondary, size: 22)),
                 ],
               ],
@@ -438,7 +441,7 @@ class _TextPromptState extends State<_TextPrompt> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(widget.title.toUpperCase(), style: PixelFonts.title(pal.accent, size: 12)),
+            Text(tr(context, widget.title).toUpperCase(), style: PixelFonts.title(pal.accent, size: 12)),
             const SizedBox(height: 10),
             TextField(
               controller: _ctrl,
@@ -447,7 +450,7 @@ class _TextPromptState extends State<_TextPrompt> {
               style: PixelFonts.body(pal.text),
               cursorColor: pal.accent,
               decoration: InputDecoration(
-                hintText: widget.hint,
+                hintText: tr(context, widget.hint),
                 hintStyle: PixelFonts.body(pal.textDim),
                 filled: true,
                 fillColor: pal.bg,
@@ -480,12 +483,12 @@ class _RulesEditorState extends State<_RulesEditor> {
     final r = widget.rules[rank]!;
     final title = await showPixelDialog<String>(
       context: context,
-      builder: (_) => _TextPrompt(title: 'Rule name', hint: 'Name', initial: r.title),
+      builder: (_) => _TextPrompt(title: 'Rule name', hint: 'Name', initial: tr(context, r.title)),
     );
     if (title == null || !mounted) return;
     final desc = await showPixelDialog<String>(
       context: context,
-      builder: (_) => _TextPrompt(title: 'What happens', hint: 'Description', initial: r.description),
+      builder: (_) => _TextPrompt(title: 'What happens', hint: 'Description', initial: tr(context, r.description)),
     );
     if (desc == null) return;
     setState(() => widget.onChanged(rank, r.copyWith(title: title, description: desc)));
@@ -499,7 +502,7 @@ class _RulesEditorState extends State<_RulesEditor> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Tap a card to change its rule for your table.', style: PixelFonts.body(pal.textDim)),
+          Text(tr(context, 'Tap a card to change its rule for your table.'), style: PixelFonts.body(pal.textDim)),
           const SizedBox(height: 12),
           for (var rank = 1; rank <= 13; rank++)
             Padding(
@@ -519,11 +522,11 @@ class _RulesEditorState extends State<_RulesEditor> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              widget.rules[rank]!.title.toUpperCase(),
+                              tr(context, widget.rules[rank]!.title).toUpperCase(),
                               style: PixelFonts.title(pal.primary, size: 11),
                             ),
                             const SizedBox(height: 4),
-                            Text(widget.rules[rank]!.description, style: PixelFonts.body(pal.text, size: 22)),
+                            Text(tr(context, widget.rules[rank]!.description), style: PixelFonts.body(pal.text, size: 22)),
                           ],
                         ),
                       ),

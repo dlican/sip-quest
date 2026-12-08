@@ -14,6 +14,7 @@ import '../../widgets/sprites.dart';
 import '../how_to_play.dart';
 import 'charades_words.dart';
 import 'tilt.dart';
+import '../../l10n/l10n.dart';
 
 enum _Phase { setup, place, countdown, playing, summary }
 
@@ -127,7 +128,7 @@ class _CharadesScreenState extends State<CharadesScreen> {
 
   String _take() {
     if (_queue.isEmpty) _fill();
-    return _queue.removeLast();
+    return tr(context, _queue.removeLast());
   }
 
   void _toPlace() {
@@ -246,7 +247,7 @@ class _CharadesScreenState extends State<CharadesScreen> {
 
   Widget _label(String s) => Padding(
     padding: const EdgeInsets.only(top: 18, bottom: 8),
-    child: Text(s, style: PixelFonts.title(context.pal.textDim, size: 10)),
+    child: Text(tr(context, s), style: PixelFonts.title(context.pal.textDim, size: 10)),
   );
 
   Widget _setup(BuildContext context) {
@@ -260,8 +261,7 @@ class _CharadesScreenState extends State<CharadesScreen> {
               const SizedBox(width: 14),
               Expanded(
                 child: Text(
-                  'Phone on your forehead, screen out. Friends shout clues. '
-                  'Tilt DOWN when you get it, tilt UP to pass.',
+                  tr(context, 'Phone on your forehead, screen out. Friends shout clues. Tilt DOWN when you get it, tilt UP to pass.'),
                   style: PixelFonts.body(pal.text, size: 22),
                 ),
               ),
@@ -317,10 +317,10 @@ class _CharadesScreenState extends State<CharadesScreen> {
                 Text("${_player!.toUpperCase()}'S TURN", style: PixelFonts.title(pal.accent, size: 16)),
                 const SizedBox(height: 14),
               ],
-              Text('PHONE ON YOUR FOREHEAD', style: PixelFonts.title(pal.text, size: 18), textAlign: TextAlign.center),
+              Text(tr(context, 'PHONE ON YOUR FOREHEAD'), style: PixelFonts.title(pal.text, size: 18), textAlign: TextAlign.center),
               const SizedBox(height: 10),
               Text(
-                'Screen facing your friends. Hold it level to start.',
+                tr(context, 'Screen facing your friends. Hold it level to start.'),
                 textAlign: TextAlign.center,
                 style: PixelFonts.body(pal.textDim, size: 26),
               ),
@@ -335,7 +335,7 @@ class _CharadesScreenState extends State<CharadesScreen> {
               ),
               const SizedBox(height: 22),
               Text(
-                _hasSensor ? 'or tap anywhere to start' : 'Tap anywhere to start',
+                tr(context, _hasSensor ? 'or tap anywhere to start' : 'Tap anywhere to start'),
                 style: PixelFonts.title(pal.textDim, size: 9),
               ),
             ],
@@ -350,9 +350,9 @@ class _CharadesScreenState extends State<CharadesScreen> {
     decoration: BoxDecoration(border: Border.all(color: c, width: 3)),
     child: Column(
       children: [
-        Text(a, style: PixelFonts.title(c, size: 10)),
+        Text(tr(context, a), style: PixelFonts.title(c, size: 10)),
         const SizedBox(height: 4),
-        Text('= $b', style: PixelFonts.body(context.pal.text, size: 22)),
+        Text('= ${tr(context, b)}', style: PixelFonts.body(context.pal.text, size: 22)),
       ],
     ),
   );
@@ -406,7 +406,7 @@ class _CharadesScreenState extends State<CharadesScreen> {
                       children: [
                         Text('${_left.ceil()}', style: PixelFonts.title(low ? pal.primary : pal.text, size: 26)),
                         const Spacer(),
-                        Text('GOT $_got', style: PixelFonts.title(pal.text, size: 14)),
+                        Text(tr(context, 'GOT {n}', {'n': _got}), style: PixelFonts.title(pal.text, size: 14)),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -422,7 +422,7 @@ class _CharadesScreenState extends State<CharadesScreen> {
                           ),
                           child: _flash != null
                               ? Text(
-                                  _flash! ? 'GOT IT!' : 'PASS',
+                                  tr(context, _flash! ? 'GOT IT!' : 'PASS'),
                                   key: ValueKey('flash$_flash${_results.length}'),
                                   style: PixelFonts.title(pal.bg, size: 44),
                                 )
@@ -440,9 +440,9 @@ class _CharadesScreenState extends State<CharadesScreen> {
                     ),
                     Row(
                       children: [
-                        Text('< TAP: PASS', style: PixelFonts.title(pal.textDim, size: 8)),
+                        Text('< ${tr(context, 'TAP: PASS')}', style: PixelFonts.title(pal.textDim, size: 8)),
                         const Spacer(),
-                        Text('TAP: GOT IT >', style: PixelFonts.title(pal.textDim, size: 8)),
+                        Text('${tr(context, 'TAP: GOT IT')} >', style: PixelFonts.title(pal.textDim, size: 8)),
                       ],
                     ),
                   ],
@@ -457,25 +457,26 @@ class _CharadesScreenState extends State<CharadesScreen> {
 
   Widget _summary(BuildContext context) {
     final pal = context.pal;
-    final who = _player ?? 'You';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text("TIME'S UP!", textAlign: TextAlign.center, style: PixelFonts.title(pal.primary, size: 22)),
+        Text(tr(context, "TIME'S UP!"), textAlign: TextAlign.center, style: PixelFonts.title(pal.primary, size: 22)),
         const SizedBox(height: 14),
         PixelBox(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('$who got $_got', style: PixelFonts.title(pal.accent, size: 13)),
+              Text(_player == null ? tr(context, 'You got {n}', {'n': _got}) : tr(context, '{name} got {n}', {'name': _player, 'n': _got}), style: PixelFonts.title(pal.accent, size: 13)),
               const SizedBox(height: 6),
               Text(
                 _passed == 0
-                    ? 'No passes. Clean round!'
-                    : '$who take${_player == null ? '' : 's'} $_passed for passing.',
+                    ? tr(context, 'No passes. Clean round!')
+                    : _player == null
+                    ? tr(context, 'You take {n} for passing.', {'n': _passed})
+                    : tr(context, '{name} takes {n} for passing.', {'name': _player, 'n': _passed}),
                 style: PixelFonts.body(pal.text),
               ),
-              if (_got >= 5) Text('5+ correct: hand out $_got penalties!', style: PixelFonts.body(pal.secondary)),
+              if (_got >= 5) Text(tr(context, '5+ correct: hand out {n} penalties!', {'n': _got}), style: PixelFonts.body(pal.secondary)),
             ],
           ),
         ),

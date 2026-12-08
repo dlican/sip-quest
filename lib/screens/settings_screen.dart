@@ -5,6 +5,7 @@ import '../services/fx.dart';
 import '../theme/palette.dart';
 import '../widgets/motion.dart';
 import '../widgets/pixel_ui.dart';
+import '../l10n/l10n.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -24,9 +25,28 @@ class SettingsScreen extends StatelessWidget {
             _StyleRow(style: style, selected: style == pal, onTap: () => app.setPalette(style)),
             const SizedBox(height: 10),
           ],
+          _Section('LANGUAGE'),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              PixelChip(
+                label: 'Phone setting',
+                selected: app.languageChoice == null,
+                onTap: () => app.setLanguage(null),
+              ),
+              for (final code in supportedLanguages)
+                PixelChip(
+                  key: Key('lang-$code'),
+                  label: languageNames[code]!,
+                  selected: app.languageChoice == code,
+                  onTap: () => app.setLanguage(code),
+                ),
+            ],
+          ),
           const SizedBox(height: 24),
           Text(
-            'Settings are saved on this phone.',
+            tr(context, 'Settings are saved on this phone.'),
             textAlign: TextAlign.center,
             style: PixelFonts.body(pal.textDim, size: 20),
           ),
@@ -117,7 +137,7 @@ class _StyleRow extends StatelessWidget {
     return Semantics(
       selected: selected,
       button: true,
-      label: style.name,
+      label: tr(context, style.name),
       child: Pressable(
         onTap: onTap,
         child: Container(
@@ -140,13 +160,13 @@ class _StyleRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(style.name.toUpperCase(), style: PixelFonts.title(style.primary, size: 11)),
+                    Text(tr(context, style.name).toUpperCase(), style: PixelFonts.title(style.primary, size: 11)),
                     const SizedBox(height: 4),
-                    Text(style.tagline, style: PixelFonts.body(style.text, size: 20)),
+                    Text(tr(context, style.tagline), style: PixelFonts.body(style.text, size: 20)),
                   ],
                 ),
               ),
-              if (selected) Text('ON', style: PixelFonts.title(style.accent, size: 10)),
+              if (selected) Text(tr(context, 'ON'), style: PixelFonts.title(style.accent, size: 10)),
             ],
           ),
         ),
@@ -162,7 +182,7 @@ class _Section extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 18, bottom: 10),
-    child: Text(text, style: PixelFonts.title(context.pal.textDim, size: 10)),
+    child: Text(tr(context, text), style: PixelFonts.title(context.pal.textDim, size: 10)),
   );
 }
 
@@ -178,7 +198,7 @@ class _ToggleRow extends StatelessWidget {
     final pal = context.pal;
     return Semantics(
       toggled: value,
-      label: label,
+      label: tr(context, label),
       child: Pressable(
         onTap: () => onChanged(!value),
         sound: false,
@@ -190,8 +210,8 @@ class _ToggleRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(label, style: PixelFonts.body(pal.text, size: 26)),
-                    if (hint != null) Text(hint!, style: PixelFonts.body(pal.textDim, size: 20)),
+                    Text(tr(context, label), style: PixelFonts.body(pal.text, size: 26)),
+                    if (hint != null) Text(tr(context, hint!), style: PixelFonts.body(pal.textDim, size: 20)),
                   ],
                 ),
               ),
@@ -257,7 +277,7 @@ class _VolumeRow extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text('Volume', style: PixelFonts.body(pal.text, size: 26)),
+              Text(tr(context, 'Volume'), style: PixelFonts.body(pal.text, size: 26)),
               const Spacer(),
               Text('${lit * 10}%', style: PixelFonts.title(pal.accent, size: 11)),
             ],

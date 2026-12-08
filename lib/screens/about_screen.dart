@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../theme/palette.dart';
 import '../widgets/pixel_ui.dart';
 import '../widgets/sprites.dart';
+import '../l10n/l10n.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -27,23 +28,27 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Center(child: Text('the developer', style: PixelFonts.body(pal.textDim, size: 22))),
+          Center(child: Text(tr(context, 'the developer'), style: PixelFonts.body(pal.textDim, size: 22))),
           const SizedBox(height: 20),
           PixelBox(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('HI, WE\'RE YFT GAMING!', style: PixelFonts.title(pal.accent, size: 12)),
+                Text(tr(context, 'HI, WE\'RE YFT GAMING!'), style: PixelFonts.title(pal.accent, size: 12)),
                 const SizedBox(height: 10),
                 Text(
-                  'Some of our best nights are spent with friends playing party games: '
-                  'shouting out clues, bluffing our way through rounds and laughing until it hurts.',
+                  tr(
+                    context,
+                    'Some of our best nights are spent with friends playing party games: shouting out clues, bluffing our way through rounds and laughing until it hurts.',
+                  ),
                   style: PixelFonts.body(pal.text),
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Party Party is the collection of the games we actually play. We put them all in one '
-                  'app so you can share the fun too. Grab your friends, pass the phone and have a great time!',
+                  tr(
+                    context,
+                    'Party Party is the collection of the games we actually play. We put them all in one app so you can share the fun too. Grab your friends, pass the phone and have a great time!',
+                  ),
                   style: PixelFonts.body(pal.text),
                 ),
               ],
@@ -51,7 +56,7 @@ class AboutScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            'Made with love by YFT Gaming.',
+            tr(context, 'Made with love by YFT Gaming.'),
             textAlign: TextAlign.center,
             style: PixelFonts.body(pal.textDim, size: 20),
           ),

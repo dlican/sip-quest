@@ -12,6 +12,7 @@ import '../../widgets/sprites.dart';
 import '../charades/charades_words.dart';
 import '../how_to_play.dart';
 import 'fishbowl.dart';
+import '../../l10n/l10n.dart';
 
 enum _Phase { setup, adding, handoff, ready, playing, turnOver, roundOver, gameOver }
 
@@ -81,7 +82,7 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
     final pool = [
       for (final words in charadesWords.values)
         for (final w in words)
-          if (!_slips.contains(w)) w,
+          if (!_slips.contains(tr(context, w))) tr(context, w),
     ]..shuffle(Random());
     Fx.select();
     setState(() => _slips.addAll(pool.take(n)));
@@ -195,11 +196,10 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
     return ListView(children: [
       Center(child: PixelSprite(Sprites.fishbowl, pixel: 9)),
       const SizedBox(height: 14),
-      Text('Everyone secretly writes names, things or phrases on slips. '
-          'Two teams then guess the same slips over three rounds.',
+      Text(tr(context, 'Everyone secretly writes names, things or phrases on slips. Two teams then guess the same slips over three rounds.'),
           textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
       const SizedBox(height: 18),
-      Text('TURN LENGTH', style: PixelFonts.title(pal.textDim, size: 10)),
+      Text(tr(context, 'TURN LENGTH'), style: PixelFonts.title(pal.textDim, size: 10)),
       const SizedBox(height: 8),
       Wrap(spacing: 8, children: [
         for (final s in _times)
@@ -207,7 +207,7 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
       ]),
       if (_players.isNotEmpty) ...[
         const SizedBox(height: 16),
-        Text('SLIPS EACH', style: PixelFonts.title(pal.textDim, size: 10)),
+        Text(tr(context, 'SLIPS EACH'), style: PixelFonts.title(pal.textDim, size: 10)),
         const SizedBox(height: 8),
         Wrap(spacing: 8, children: [
           for (final n in const [3, 4, 5])
@@ -215,14 +215,14 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
         ]),
       ],
       const SizedBox(height: 16),
-      Text('TEAMS', style: PixelFonts.title(pal.textDim, size: 10)),
+      Text(tr(context, 'TEAMS'), style: PixelFonts.title(pal.textDim, size: 10)),
       const SizedBox(height: 8),
       if (_teamPlayers.isEmpty)
-        Text('Split into two teams. Add 4+ names on the home screen and the phone picks teams for you.',
+        Text(tr(context, 'Split into two teams. Add 4+ names on the home screen and the phone picks teams for you.'),
             style: PixelFonts.body(pal.text))
       else
         for (final t in teams)
-          Text('${t.name}: ${t.players.join(', ')}', style: PixelFonts.body(pal.text)),
+          Text('${tr(context, t.name)}: ${t.players.join(', ')}', style: PixelFonts.body(pal.text)),
       const SizedBox(height: 20),
       PixelButton(
         label: 'Fill the bowl',
@@ -239,12 +239,12 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
     final pal = context.pal;
     final named = _players.isNotEmpty;
     final prompt = named
-        ? '${_players[_writer]}, add ${_perPlayer - _written} more'
-        : 'Add your slips, then pass the phone';
+        ? tr(context, '{name}, add {n} more', {'name': _players[_writer], 'n': _perPlayer - _written})
+        : tr(context, 'Add your slips, then pass the phone');
     return ListView(children: [
       Text(prompt.toUpperCase(), style: PixelFonts.title(pal.accent, size: 12)),
       const SizedBox(height: 6),
-      Text('People, movies, characters, inside jokes. Keep the screen hidden!',
+      Text(tr(context, 'People, movies, characters, inside jokes. Keep the screen hidden!'),
           style: PixelFonts.body(pal.textDim)),
       const SizedBox(height: 12),
       PixelBox(
@@ -260,7 +260,7 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
               cursorColor: pal.accent,
               decoration: InputDecoration(
                 border: InputBorder.none,
-                hintText: 'Write a slip',
+                hintText: tr(context, 'Write a slip'),
                 hintStyle: PixelFonts.body(pal.textDim, size: 28),
               ),
               onSubmitted: (_) => _addSlip(),
@@ -272,7 +272,9 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
       const SizedBox(height: 12),
       Center(
         child: Text(
-          _justAdded ? 'Slip in the bowl! ${_slips.length} total' : '${_slips.length} slips in the bowl',
+          _justAdded
+              ? tr(context, 'Slip in the bowl! {n} total', {'n': _slips.length})
+              : tr(context, '{n} slips in the bowl', {'n': _slips.length}),
           style: PixelFonts.body(_justAdded ? pal.secondary : pal.text),
         ),
       ),
@@ -308,7 +310,7 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
       if (_slips.length < _minSlips)
         Padding(
           padding: const EdgeInsets.only(top: 8),
-          child: Text('Needs at least $_minSlips slips.',
+          child: Text(tr(context, 'Needs at least {n} slips.', {'n': _minSlips}),
               textAlign: TextAlign.center, style: PixelFonts.body(pal.textDim)),
         ),
     ]);
@@ -321,14 +323,14 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
       const Spacer(),
       Center(child: PixelSprite(Sprites.fishbowl, pixel: 10)),
       const SizedBox(height: 20),
-      Text(next == null ? 'PASS THE PHONE' : 'PASS TO ${next.toUpperCase()}',
+      Text(next == null ? tr(context, 'PASS THE PHONE') : tr(context, 'PASS TO {name}', {'name': next.toUpperCase()}),
           textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: 16)),
       const SizedBox(height: 8),
-      Text('${_slips.length} slips in the bowl so far.',
+      Text(tr(context, '{n} slips in the bowl so far.', {'n': _slips.length}),
           textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
       const Spacer(),
       PixelButton(
-        label: next == null ? 'My turn to write' : "I'm $next",
+        label: next == null ? 'My turn to write' : tr(context, "I'm {name}", {'name': next}),
         expand: true,
         onTap: () => setState(() {
           _justAdded = false;
@@ -349,7 +351,7 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
             padding: const EdgeInsets.all(8),
             borderColor: t == g.team ? pal.accent : null,
             child: Column(children: [
-              Text(t.name.toUpperCase(), style: PixelFonts.title(pal.textDim, size: 9)),
+              Text(tr(context, t.name).toUpperCase(), style: PixelFonts.title(pal.textDim, size: 9)),
               const SizedBox(height: 4),
               Text('${t.score}', style: PixelFonts.title(pal.text, size: 18)),
             ]),
@@ -363,11 +365,11 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
     final r = _game!.round;
     return PixelBox(
       child: Column(children: [
-        Text('ROUND ${r.index + 1} OF 3', style: PixelFonts.title(pal.textDim, size: 10)),
+        Text(tr(context, 'ROUND {n} OF 3', {'n': r.index + 1}), style: PixelFonts.title(pal.textDim, size: 10)),
         const SizedBox(height: 6),
-        Text(r.title.toUpperCase(), style: PixelFonts.title(pal.accent, size: 16)),
+        Text(tr(context, r.title).toUpperCase(), style: PixelFonts.title(pal.accent, size: 16)),
         const SizedBox(height: 6),
-        Text(r.rule, textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
+        Text(tr(context, r.rule), textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
       ]),
     );
   }
@@ -381,12 +383,15 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
       const SizedBox(height: 14),
       _roundCard(context),
       const Spacer(),
-      Text(g.team.name.toUpperCase(), textAlign: TextAlign.center, style: PixelFonts.title(pal.primary, size: 18)),
+      Text(tr(context, g.team.name).toUpperCase(), textAlign: TextAlign.center, style: PixelFonts.title(pal.primary, size: 18)),
       const SizedBox(height: 8),
-      Text(giver == null ? 'Pick someone to give clues.' : '$giver gives clues. Only your team guesses.',
+      Text(
+          giver == null
+              ? tr(context, 'Pick someone to give clues.')
+              : tr(context, '{name} gives clues. Only your team guesses.', {'name': giver}),
           textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
       const SizedBox(height: 4),
-      Text('${g.slipsLeft} slips left · ${_left.inSeconds}s',
+      Text(tr(context, '{n} slips left · {s}s', {'n': g.slipsLeft, 's': _left.inSeconds}),
           textAlign: TextAlign.center, style: PixelFonts.body(pal.textDim)),
       const Spacer(),
       PixelButton(label: 'Start turn', expand: true, onTap: _startTurn),
@@ -400,9 +405,9 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
       PixelBar(value: _left.inMilliseconds / (_seconds * 1000), color: _left.inSeconds < 5 ? pal.primary : null),
       const SizedBox(height: 6),
       Row(children: [
-        Text(g.round.title.toUpperCase(), style: PixelFonts.title(pal.accent, size: 10)),
+        Text(tr(context, g.round.title).toUpperCase(), style: PixelFonts.title(pal.accent, size: 10)),
         const Spacer(),
-        Text('GOT $_turnGot · ${g.slipsLeft} LEFT', style: PixelFonts.title(pal.textDim, size: 10)),
+        Text(tr(context, 'GOT {got} · {n} LEFT', {'got': _turnGot, 'n': g.slipsLeft}), style: PixelFonts.title(pal.textDim, size: 10)),
       ]),
       Expanded(
         child: Center(
@@ -446,13 +451,13 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _scores(context),
       const Spacer(),
-      Text("TIME'S UP!", textAlign: TextAlign.center, style: PixelFonts.title(pal.primary, size: 22)),
+      Text(tr(context, "TIME'S UP!"), textAlign: TextAlign.center, style: PixelFonts.title(pal.primary, size: 22)),
       const SizedBox(height: 10),
-      Text('Got $_turnGot this turn. ${g.slipsLeft} slips still in the bowl.',
+      Text(tr(context, 'Got {got} this turn. {n} slips still in the bowl.', {'got': _turnGot, 'n': g.slipsLeft}),
           textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
       const Spacer(),
       PixelButton(
-        label: 'Pass to ${g.team.name}',
+        label: tr(context, 'Pass to {team}', {'team': tr(context, g.team.name)}),
         expand: true,
         onTap: () => setState(() => _phase = _Phase.ready),
       ),
@@ -466,14 +471,14 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _scores(context),
       const Spacer(),
-      Text('BOWL EMPTY!', textAlign: TextAlign.center, style: PixelFonts.title(pal.secondary, size: 20)),
+      Text(tr(context, 'BOWL EMPTY!'), textAlign: TextAlign.center, style: PixelFonts.title(pal.secondary, size: 20)),
       const SizedBox(height: 10),
-      Text('All slips go back in. Next round: ${next.title}.',
+      Text(tr(context, 'All slips go back in. Next round: {round}.', {'round': tr(context, next.title)}),
           textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
       const SizedBox(height: 6),
-      Text(next.rule, textAlign: TextAlign.center, style: PixelFonts.body(pal.accent)),
+      Text(tr(context, next.rule), textAlign: TextAlign.center, style: PixelFonts.body(pal.accent)),
       const SizedBox(height: 6),
-      Text('${g.team.name} keeps going with ${_left.inSeconds}s left.',
+      Text(tr(context, '{team} keeps going with {s}s left.', {'team': tr(context, g.team.name), 's': _left.inSeconds}),
           textAlign: TextAlign.center, style: PixelFonts.body(pal.textDim)),
       const Spacer(),
       PixelButton(label: 'Keep going', expand: true, onTap: _continueRound),
@@ -484,16 +489,16 @@ class _FishbowlScreenState extends State<FishbowlScreen> {
     final pal = context.pal;
     final g = _game!;
     final w = g.winner;
-    final losers = [for (final t in g.teams) if (t != w) t.name];
+    final losers = [for (final t in g.teams) if (t != w) tr(context, t.name)];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _scores(context),
       const Spacer(),
       Center(child: PixelSprite(Sprites.crown, pixel: 8)),
       const SizedBox(height: 14),
-      Text(w == null ? "IT'S A TIE!" : '${w.name.toUpperCase()} WINS!',
+      Text(w == null ? tr(context, "IT'S A TIE!") : tr(context, '{team} WINS!', {'team': tr(context, w.name).toUpperCase()}),
           textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: 20)),
       const SizedBox(height: 10),
-      Text(w == null ? 'Everybody takes a penalty.' : '${losers.join(' & ')} takes a penalty.',
+      Text(w == null ? tr(context, 'Everybody takes a penalty.') : tr(context, '{team} takes a penalty.', {'team': losers.join(' & ')}),
           textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
       const Spacer(),
       PixelButton(label: 'Play again, same slips', expand: true, size: 11, onTap: () => _playAgain(sameSlips: true)),

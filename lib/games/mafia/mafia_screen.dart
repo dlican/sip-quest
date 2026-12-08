@@ -9,6 +9,7 @@ import '../../widgets/secret_pass.dart';
 import '../../widgets/sprites.dart';
 import '../how_to_play.dart';
 import 'mafia.dart';
+import '../../l10n/l10n.dart';
 
 enum _Phase { setup, roles, night, morning, vote, voted, over }
 
@@ -119,9 +120,9 @@ class _MafiaScreenState extends State<MafiaScreen> {
       const Spacer(),
       Center(child: PixelSprite(Sprites.moon, pixel: 10)),
       const SizedBox(height: 20),
-      Text('MAFIA NEEDS 5+ NAMES', textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: 14)),
+      Text(tr(context, 'MAFIA NEEDS 5+ NAMES'), textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: 14)),
       const SizedBox(height: 10),
-      Text('The phone deals secret roles and runs the night, so it needs to know who is playing.',
+      Text(tr(context, 'The phone deals secret roles and runs the night, so it needs to know who is playing.'),
           textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
       const Spacer(),
       PixelButton(
@@ -137,28 +138,34 @@ class _MafiaScreenState extends State<MafiaScreen> {
   Widget _setup(BuildContext context) {
     final pal = context.pal;
     final n = _players.length;
-    final special = n >= 6 ? 'a Doctor and a Detective' : 'a Doctor';
     return ListView(children: [
       Center(child: PixelSprite(Sprites.moon, pixel: 9)),
       const SizedBox(height: 14),
-      Text('The phone deals secret roles and runs the night. No narrator needed: '
-          'everyone takes a secret turn each night.',
+      Text(tr(context, 'The phone deals secret roles and runs the night. No narrator needed: everyone takes a secret turn each night.'),
           textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
       const SizedBox(height: 18),
-      Text('MAFIA', style: PixelFonts.title(pal.textDim, size: 10)),
+      Text(tr(context, 'MAFIA'), style: PixelFonts.title(pal.textDim, size: 10)),
       const SizedBox(height: 8),
       Wrap(spacing: 8, children: [
         for (var m = 1; m <= _maxMafia; m++)
           PixelChip(label: '$m', selected: _mafia == m, onTap: () => setState(() => _mafiaCount = m)),
       ]),
       const SizedBox(height: 12),
-      Text('$n players: $_mafia Mafia, $special, and the rest Villagers.', style: PixelFonts.body(pal.text)),
+      Text(
+          tr(
+            context,
+            n >= 6
+                ? '{n} players: {m} Mafia, a Doctor and a Detective, and the rest Villagers.'
+                : '{n} players: {m} Mafia, a Doctor, and the rest Villagers.',
+            {'n': n, 'm': _mafia},
+          ),
+          style: PixelFonts.body(pal.text)),
       const SizedBox(height: 16),
       for (final r in MafiaRole.values)
         if (r != MafiaRole.detective || n >= 6)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
-            child: Text('${r.title}: ${r.goal}', style: PixelFonts.body(pal.textDim)),
+            child: Text('${tr(context, r.title)}: ${tr(context, r.goal)}', style: PixelFonts.body(pal.textDim)),
           ),
       const SizedBox(height: 16),
       PixelButton(label: 'Deal roles', expand: true, onTap: _start),
@@ -176,16 +183,16 @@ class _MafiaScreenState extends State<MafiaScreen> {
       PixelBox(
         borderColor: role == MafiaRole.mafia ? pal.primary : pal.secondary,
         child: Column(children: [
-          Text('YOU ARE', style: PixelFonts.title(pal.textDim, size: 11)),
+          Text(tr(context, 'YOU ARE'), style: PixelFonts.title(pal.textDim, size: 11)),
           const SizedBox(height: 8),
-          Text(role.title.toUpperCase(),
+          Text(tr(context, role.title).toUpperCase(),
               key: const Key('mafia-role'),
               style: PixelFonts.title(role == MafiaRole.mafia ? pal.primary : pal.secondary, size: 22)),
           const SizedBox(height: 12),
-          Text(role.goal, textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
+          Text(tr(context, role.goal), textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
           if (role == MafiaRole.mafia && team.isNotEmpty) ...[
             const SizedBox(height: 10),
-            Text('Your partner${team.length == 1 ? '' : 's'}: ${team.join(', ')}',
+            Text(tr(context, team.length == 1 ? 'Your partner: {names}' : 'Your partners: {names}', {'names': team.join(', ')}),
                 textAlign: TextAlign.center, style: PixelFonts.body(pal.primary)),
           ],
         ]),
@@ -212,20 +219,20 @@ class _MafiaScreenState extends State<MafiaScreen> {
     if (_check != null) {
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const Spacer(),
-        Text(_check! ? 'MAFIA!' : 'NOT MAFIA',
+        Text(tr(context, _check! ? 'MAFIA!' : 'NOT MAFIA'),
             textAlign: TextAlign.center,
             style: PixelFonts.title(_check! ? pal.primary : pal.secondary, size: 24)),
         const SizedBox(height: 10),
-        Text('Keep it to yourself.', textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
+        Text(tr(context, 'Keep it to yourself.'), textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
         const Spacer(),
         PixelButton(label: 'Hide and pass', expand: true, onTap: () => _nextPass(_Phase.morning)),
       ]);
     }
     final prompt = switch (role) {
-      MafiaRole.mafia => 'Mafia: who do you eliminate?',
-      MafiaRole.doctor => 'Doctor: who do you save?',
-      MafiaRole.detective => 'Detective: who do you check?',
-      MafiaRole.villager => 'Villager: tap any name. It does nothing.',
+      MafiaRole.mafia => tr(context, 'Mafia: who do you eliminate?'),
+      MafiaRole.doctor => tr(context, 'Doctor: who do you save?'),
+      MafiaRole.detective => tr(context, 'Detective: who do you check?'),
+      MafiaRole.villager => tr(context, 'Villager: tap any name. It does nothing.'),
     };
     final targets = [
       for (final p in g.living)
@@ -233,7 +240,7 @@ class _MafiaScreenState extends State<MafiaScreen> {
           if (role != MafiaRole.mafia || g.roles[p] != MafiaRole.mafia) p,
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text('NIGHT ${g.night}', style: PixelFonts.title(pal.textDim, size: 11)),
+      Text(tr(context, 'NIGHT {n}', {'n': g.night}), style: PixelFonts.title(pal.textDim, size: 11)),
       const SizedBox(height: 8),
       Text(prompt, style: PixelFonts.title(pal.accent, size: 13).copyWith(height: 1.5)),
       const SizedBox(height: 16),
@@ -264,12 +271,15 @@ class _MafiaScreenState extends State<MafiaScreen> {
     final over = g.winner != null;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const Spacer(),
-      Text('MORNING', textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: 20)),
+      Text(tr(context, 'MORNING'), textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: 20)),
       const SizedBox(height: 14),
       Text(
         _victim == null
-            ? 'Everyone wakes up. Nobody was eliminated last night!'
-            : '$_victim was eliminated in the night. They were a ${g.roles[_victim]!.title}.',
+            ? tr(context, 'Everyone wakes up. Nobody was eliminated last night!')
+            : tr(context, '{name} was eliminated in the night. Their role: {role}.', {
+                'name': _victim,
+                'role': tr(context, g.roles[_victim]!.title),
+              }),
         textAlign: TextAlign.center,
         style: PixelFonts.body(pal.text, size: 28),
       ),
@@ -286,9 +296,9 @@ class _MafiaScreenState extends State<MafiaScreen> {
     final pal = context.pal;
     final g = _game!;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text('DAY ${g.night - 1}', style: PixelFonts.title(pal.textDim, size: 11)),
+      Text(tr(context, 'DAY {n}', {'n': g.night - 1}), style: PixelFonts.title(pal.textDim, size: 11)),
       const SizedBox(height: 8),
-      Text('Talk it out, then vote by pointing on 3. Tap who the town voted out.',
+      Text(tr(context, 'Talk it out, then vote by pointing on 3. Tap who the town voted out.'),
           style: PixelFonts.body(pal.text)),
       const SizedBox(height: 16),
       Expanded(
@@ -327,9 +337,15 @@ class _MafiaScreenState extends State<MafiaScreen> {
     final over = g.winner != null;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const Spacer(),
-      Text('${_votedOut!.toUpperCase()} WAS', textAlign: TextAlign.center, style: PixelFonts.title(pal.textDim, size: 12)),
+      Text(tr(context, '{name} WAS', {'name': _votedOut!.toUpperCase()}), textAlign: TextAlign.center, style: PixelFonts.title(pal.textDim, size: 12)),
       const SizedBox(height: 10),
-      Text(role == MafiaRole.mafia ? 'MAFIA!' : 'A ${role.title.toUpperCase()}',
+      Text(
+          tr(context, switch (role) {
+            MafiaRole.mafia => 'MAFIA!',
+            MafiaRole.doctor => 'A DOCTOR',
+            MafiaRole.detective => 'A DETECTIVE',
+            MafiaRole.villager => 'A VILLAGER',
+          }),
           textAlign: TextAlign.center,
           style: PixelFonts.title(role == MafiaRole.mafia ? pal.primary : pal.secondary, size: 22)),
       const Spacer(),
@@ -346,16 +362,16 @@ class _MafiaScreenState extends State<MafiaScreen> {
     final g = _game!;
     final town = g.winner == MafiaSide.town;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(town ? 'TOWN WINS!' : 'MAFIA WINS!',
+      Text(tr(context, town ? 'TOWN WINS!' : 'MAFIA WINS!'),
           textAlign: TextAlign.center, style: PixelFonts.title(town ? pal.secondary : pal.primary, size: 22)),
       const SizedBox(height: 8),
-      Text(town ? 'The Mafia take a penalty.' : 'Everyone in town takes a penalty.',
+      Text(tr(context, town ? 'The Mafia take a penalty.' : 'Everyone in town takes a penalty.'),
           textAlign: TextAlign.center, style: PixelFonts.body(pal.text)),
       const SizedBox(height: 14),
       Expanded(
         child: ListView(children: [
           for (final p in g.players)
-            Text('$p: ${g.roles[p]!.title}${g.alive.contains(p) ? '' : ' (out)'}',
+            Text('$p: ${tr(context, g.roles[p]!.title)}${g.alive.contains(p) ? '' : ' (${tr(context, 'out')})'}',
                 style: PixelFonts.body(g.roles[p] == MafiaRole.mafia ? pal.primary : pal.text)),
         ]),
       ),

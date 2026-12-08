@@ -12,6 +12,7 @@ import '../../widgets/sprites.dart';
 import '../common.dart';
 import '../how_to_play.dart';
 import 'dial.dart';
+import '../../l10n/l10n.dart';
 
 enum _Phase { setup, clue, guess, reveal }
 
@@ -72,7 +73,7 @@ class _DialScreenState extends State<DialScreen> {
 
   Spectrum get _customSpectrum {
     String end(TextEditingController c, String fallback) => c.text.trim().isEmpty ? fallback : c.text.trim();
-    return Spectrum(end(_leftCtrl, 'Left'), end(_rightCtrl, 'Right'));
+    return Spectrum(end(_leftCtrl, tr(context, 'Left')), end(_rightCtrl, tr(context, 'Right')));
   }
 
   void _hide() {
@@ -126,7 +127,7 @@ class _DialScreenState extends State<DialScreen> {
         PixelDial(spectrum: const Spectrum('Cold', 'Hot'), target: 68, guess: 61),
         const SizedBox(height: 20),
         Text(
-          'One person sees where the target is and gives a clue. Everyone else turns the dial to find it.',
+          tr(context, 'One person sees where the target is and gives a clue. Everyone else turns the dial to find it.'),
           textAlign: TextAlign.center,
           style: PixelFonts.body(pal.text),
         ),
@@ -141,7 +142,7 @@ class _DialScreenState extends State<DialScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Make your own: the clue giver names both ends and sets the target. No prompts.',
+          tr(context, 'Make your own: the clue giver names both ends and sets the target. No prompts.'),
           textAlign: TextAlign.center,
           style: PixelFonts.body(pal.textDim, size: 20),
         ),
@@ -154,13 +155,15 @@ class _DialScreenState extends State<DialScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('THE TARGET IS HERE', style: PixelFonts.title(pal.primary, size: 11)),
+        Text(tr(context, 'THE TARGET IS HERE'), style: PixelFonts.title(pal.primary, size: 11)),
         const SizedBox(height: 16),
         PixelDial(spectrum: _round.spectrum, target: _round.target),
         const SizedBox(height: 20),
         Text(
-          'Think of one thing that sits at the target between '
-          '"${_round.spectrum.left}" and "${_round.spectrum.right}". Say it out loud.',
+          tr(context, 'Think of one thing that sits at the target between "{left}" and "{right}". Say it out loud.', {
+            'left': tr(context, _round.spectrum.left),
+            'right': tr(context, _round.spectrum.right),
+          }),
           style: PixelFonts.body(pal.text),
         ),
         const Spacer(),
@@ -205,7 +208,7 @@ class _DialScreenState extends State<DialScreen> {
     final pal = context.pal;
     return ListView(
       children: [
-        Text('MAKE YOUR DIAL', style: PixelFonts.title(pal.primary, size: 11)),
+        Text(tr(context, 'MAKE YOUR DIAL'), style: PixelFonts.title(pal.primary, size: 11)),
         const SizedBox(height: 12),
         Row(
           children: [
@@ -222,7 +225,7 @@ class _DialScreenState extends State<DialScreen> {
         ),
         const SizedBox(height: 12),
         Text(
-          'Drag the dial to put the target where you want it, then give a clue out loud.',
+          tr(context, 'Drag the dial to put the target where you want it, then give a clue out loud.'),
           style: PixelFonts.body(pal.text),
         ),
         const SizedBox(height: 16),
@@ -237,13 +240,13 @@ class _DialScreenState extends State<DialScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '${(_giver ?? 'the clue giver').toUpperCase()} GAVE A CLUE',
+          tr(context, '{name} GAVE A CLUE', {'name': (_giver ?? tr(context, 'the clue giver')).toUpperCase()}),
           style: PixelFonts.title(pal.textDim, size: 11),
         ),
         const SizedBox(height: 16),
         PixelDial(spectrum: _round.spectrum, guess: _guess, onChanged: (v) => setState(() => _guess = v)),
         const SizedBox(height: 20),
-        Text('Talk it over, then turn the dial to where the clue belongs.', style: PixelFonts.body(pal.text)),
+        Text(tr(context, 'Talk it over, then turn the dial to where the clue belongs.'), style: PixelFonts.body(pal.text)),
         const Spacer(),
         PixelButton(label: 'Lock it in', expand: true, onTap: _lockIn),
       ],
@@ -253,18 +256,18 @@ class _DialScreenState extends State<DialScreen> {
   Widget _reveal(BuildContext context) {
     final pal = context.pal;
     final pts = _round.score(_guess);
-    final giver = _giver ?? 'The clue giver';
+    final giver = _giver ?? tr(context, 'The clue giver');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         PixelDial(spectrum: _round.spectrum, target: _round.target, guess: _guess),
         const Spacer(),
         Text(
-          switch (pts) {
+          tr(context, switch (pts) {
             4 => 'BULLSEYE!',
             0 => 'MISSED!',
             _ => 'CLOSE!',
-          },
+          }),
           textAlign: TextAlign.center,
           style: PixelFonts.title(pts == 0 ? pal.primary : pal.secondary, size: 22),
         ),
@@ -273,16 +276,19 @@ class _DialScreenState extends State<DialScreen> {
         const SizedBox(height: 10),
         Text(
           switch (pts) {
-            4 => '$giver hands out a penalty.',
-            0 => 'The guessers take a penalty.',
-            _ => 'Nobody takes a penalty this time.',
+            4 => tr(context, '{name} hands out a penalty.', {'name': giver}),
+            0 => tr(context, 'The guessers take a penalty.'),
+            _ => tr(context, 'Nobody takes a penalty this time.'),
           },
           textAlign: TextAlign.center,
           style: PixelFonts.body(pal.text),
         ),
         const SizedBox(height: 6),
         Text(
-          'Team score: $_total in $_rounds ${_rounds == 1 ? 'round' : 'rounds'}',
+          tr(context, _rounds == 1 ? 'Team score: {score} in {n} round' : 'Team score: {score} in {n} rounds', {
+            'score': _total,
+            'n': _rounds,
+          }),
           textAlign: TextAlign.center,
           style: PixelFonts.body(pal.textDim),
         ),
@@ -355,10 +361,10 @@ class PixelDial extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(child: Text('< ${spectrum.left}', style: PixelFonts.title(pal.text, size: 10))),
+            Expanded(child: Text('< ${tr(context, spectrum.left)}', style: PixelFonts.title(pal.text, size: 10))),
             Expanded(
               child: Text(
-                '${spectrum.right} >',
+                '${tr(context, spectrum.right)} >',
                 textAlign: TextAlign.right,
                 style: PixelFonts.title(pal.text, size: 10),
               ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../theme/palette.dart';
 import '../widgets/pixel_ui.dart';
+import '../l10n/l10n.dart';
 
 class PlayersScreen extends StatefulWidget {
   const PlayersScreen({super.key, this.reason});
@@ -61,7 +62,7 @@ class _PlayersScreenState extends State<PlayersScreen> {
                           cursorColor: pal.accent,
                           decoration: InputDecoration(
                             border: InputBorder.none,
-                            hintText: 'Player name',
+                            hintText: tr(context, 'Player name'),
                             hintStyle: PixelFonts.body(pal.textDim, size: 28),
                           ),
                           onSubmitted: (_) => _add(),
@@ -74,7 +75,7 @@ class _PlayersScreenState extends State<PlayersScreen> {
                 const SizedBox(height: 20),
                 if (app.players.isEmpty)
                   Text(
-                    'Optional. Every game works without names.\nAdd them and the phone will call whose turn it is.',
+                    tr(context, 'Optional. Every game works without names.\nAdd them and the phone will call whose turn it is.'),
                     textAlign: TextAlign.center,
                     style: PixelFonts.body(pal.textDim),
                   )
@@ -82,7 +83,7 @@ class _PlayersScreenState extends State<PlayersScreen> {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
                     child: Text(
-                      'Drag the handles to match where everyone sits. Turns go in this order.',
+                      tr(context, 'Drag the handles to match where everyone sits. Turns go in this order.'),
                       style: PixelFonts.body(pal.textDim, size: 22),
                     ),
                   ),
@@ -134,7 +135,7 @@ class _PlayerRow extends StatelessWidget {
           ReorderableDragStartListener(
             index: index,
             child: Semantics(
-              label: 'Drag to move $name',
+              label: tr(context, 'Drag to move {name}', {'name': name}),
               child: Padding(
                 key: Key('drag-$name'),
                 padding: const EdgeInsets.all(10),

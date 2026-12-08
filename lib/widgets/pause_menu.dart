@@ -5,6 +5,7 @@ import '../screens/settings_screen.dart';
 import '../theme/palette.dart';
 import 'motion.dart';
 import 'pixel_ui.dart';
+import '../l10n/l10n.dart';
 
 /// True while the pause menu is open. Game clocks skip their ticks while it
 /// is set, so a timer picks up exactly where it stopped.
@@ -47,7 +48,7 @@ class _PauseMenu extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text('PAUSED', textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: 20)),
+                    Text(tr(context, 'PAUSED'), textAlign: TextAlign.center, style: PixelFonts.title(pal.accent, size: 20)),
                     const SizedBox(height: 16),
                     PixelButton(label: 'Resume', expand: true, onTap: () => Navigator.of(context).pop(false)),
                     if (onHelp != null) ...[
@@ -75,7 +76,7 @@ class _PauseMenu extends StatelessWidget {
                     const SoundSettings(),
                     const SizedBox(height: 18),
                     PixelButton(
-                      label: 'Style: ${pal.name}',
+                      label: tr(context, 'Style: {style}', {'style': tr(context, pal.name)}),
                       size: 11,
                       expand: true,
                       color: pal.accent,

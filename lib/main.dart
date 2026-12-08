@@ -1,9 +1,11 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'app_state.dart';
 import 'games/registry.dart';
+import 'l10n/l10n.dart';
 import 'screens/home_screen.dart';
 import 'services/fx.dart';
 import 'theme/palette.dart';
@@ -45,6 +47,9 @@ class PartyPartyApp extends StatelessWidget {
         return MaterialApp(
           title: 'Party Party',
           debugShowCheckedModeBanner: false,
+          locale: Locale(state.language),
+          supportedLocales: [for (final l in supportedLanguages) Locale(l)],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
           theme: ThemeData(
             brightness: Brightness.dark,
             scaffoldBackgroundColor: pal.bg,

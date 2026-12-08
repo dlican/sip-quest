@@ -6,6 +6,7 @@ import '../widgets/demos.dart';
 import '../widgets/motion.dart';
 import '../widgets/pixel_ui.dart';
 import 'registry.dart';
+import '../l10n/l10n.dart';
 
 /// How a game is played: an animated pixel demo plus a few short steps.
 class HowTo {
@@ -172,9 +173,9 @@ class HowToSheet extends StatelessWidget {
                 children: [
                   Center(child: Container(width: 48, height: 6, color: pal.border)),
                   const SizedBox(height: 14),
-                  Text('HOW TO PLAY', style: PixelFonts.title(pal.textDim, size: 10)),
+                  Text(tr(context, 'HOW TO PLAY'), style: PixelFonts.title(pal.textDim, size: 10)),
                   const SizedBox(height: 6),
-                  Text(game.title.toUpperCase(), style: PixelFonts.title(pal.accent, size: 16)),
+                  Text(tr(context, game.title).toUpperCase(), style: PixelFonts.title(pal.accent, size: 16)),
                   const SizedBox(height: 14),
                   DemoStage(period: how.period, builder: how.demo),
                   const SizedBox(height: 14),
@@ -192,7 +193,7 @@ class HowToSheet extends StatelessWidget {
                             color: pal.secondary,
                             child: Text('${i + 1}', style: PixelFonts.title(pal.bg, size: 10)),
                           ),
-                          Expanded(child: Text(how.steps[i], style: PixelFonts.body(pal.text, size: 23))),
+                          Expanded(child: Text(tr(context, how.steps[i]), style: PixelFonts.body(pal.text, size: 23))),
                         ],
                       ),
                     ),
@@ -202,7 +203,7 @@ class HowToSheet extends StatelessWidget {
                     borderColor: pal.primary,
                     padding: const EdgeInsets.all(10),
                     shadow: false,
-                    child: Text(how.penalty, style: PixelFonts.body(pal.primary, size: 23)),
+                    child: Text(tr(context, how.penalty), style: PixelFonts.body(pal.primary, size: 23)),
                   ),
                   const SizedBox(height: 16),
                   PixelButton(label: 'Got it', expand: true, onTap: () => Navigator.of(context).pop()),

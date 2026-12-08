@@ -27,16 +27,16 @@ class PlayingCard {
         _ => '$rank',
       };
 
-  String get name {
-    final r = switch (rank) {
-      1 => 'Ace',
-      11 => 'Jack',
-      12 => 'Queen',
-      13 => 'King',
-      _ => '$rank',
-    };
-    return '$r of ${suit.label}';
-  }
+  /// 'Ace', 'Jack', 'Queen', 'King' or the number.
+  String get rankName => switch (rank) {
+        1 => 'Ace',
+        11 => 'Jack',
+        12 => 'Queen',
+        13 => 'King',
+        _ => '$rank',
+      };
+
+  String get name => '$rankName of ${suit.label}';
 
   @override
   bool operator ==(Object other) =>

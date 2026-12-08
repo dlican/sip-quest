@@ -15,6 +15,7 @@ import '../../widgets/playing_card.dart';
 import '../../widgets/sprites.dart';
 import '../cards.dart';
 import 'horse_race.dart';
+import '../../l10n/l10n.dart';
 
 enum _Phase { picks, race, results }
 
@@ -30,7 +31,7 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
   /// The horse each player is cheering for.
   final Map<String, Suit> _picks = {};
   HorseRace _race = HorseRace();
-  String _log = 'And they\'re off!';
+  String? _log;
   Timer? _auto;
 
   @override
@@ -66,7 +67,7 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
     _setLandscape(true);
     setState(() {
       _race = HorseRace();
-      _log = 'And they\'re off!';
+      _log = null;
       _phase = _Phase.race;
     });
   }
@@ -80,8 +81,14 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
         _log = events
             .map(
               (e) => e.checkpoint
-                  ? 'SETBACK! ${e.card.name} flips. ${e.suit.label} moves back one.'
-                  : '${e.card.name}: ${e.suit.label} gallops ahead.',
+                  ? tr(context, 'SETBACK! {card} flips. {suit} move back one.', {
+                      'card': cardName(context, e.card),
+                      'suit': tr(context, e.suit.label),
+                    })
+                  : tr(context, '{card}: {suit} gallop ahead.', {
+                      'card': cardName(context, e.card),
+                      'suit': tr(context, e.suit.label),
+                    }),
             )
             .join('\n');
       }
@@ -146,7 +153,7 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
       children: [
         PixelBox(
           child: Text(
-            'Everyone picks a horse to cheer for. If yours wins, hand out a dare. If not, take a penalty.',
+            tr(context, 'Everyone picks a horse to cheer for. If yours wins, hand out a dare. If not, take a penalty.'),
             style: PixelFonts.body(pal.text, size: 22),
           ),
         ),
@@ -155,7 +162,7 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
           child: players.isEmpty
               ? Center(
                   child: Text(
-                    'No players added. Call your horses out loud!',
+                    tr(context, 'No players added. Call your horses out loud!'),
                     textAlign: TextAlign.center,
                     style: PixelFonts.body(pal.textDim),
                   ),
@@ -370,7 +377,9 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
           child: PixelBox(
             padding: const EdgeInsets.all(10),
             child: Text(
-              r.isOver ? '${r.winner!.label} WINS!' : _log,
+              r.isOver
+                  ? tr(context, '{suit} WIN!', {'suit': tr(context, r.winner!.label).toUpperCase()})
+                  : _log ?? tr(context, 'And they\'re off!'),
               style: r.isOver
                   ? PixelFonts.title(pal.accent, size: 14)
                   : PixelFonts.body(pal.text, size: 20),
@@ -475,7 +484,7 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
         ),
         const SizedBox(height: 14),
         Text(
-          '${w.label.toUpperCase()} WIN!',
+          tr(context, '{suit} WIN!', {'suit': tr(context, w.label).toUpperCase()}),
           textAlign: TextAlign.center,
           style: PixelFonts.title(pal.accent, size: 20),
         ),
@@ -490,7 +499,9 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
                     child: PixelBox(
                       padding: const EdgeInsets.all(10),
                       child: Text(
-                        pick == w ? '$p hands out a dare' : '$p takes a penalty',
+                        pick == w
+                            ? tr(context, '{name} hands out a dare', {'name': p})
+                            : tr(context, '{name} takes a penalty', {'name': p}),
                         style: PixelFonts.body(
                           pick == w ? pal.secondary : pal.text,
                           size: 26,
@@ -500,7 +511,7 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
                   ),
               if (players.isEmpty)
                 Text(
-                  'If your horse won, hand out a dare. Everyone else takes a penalty.',
+                  tr(context, 'If your horse won, hand out a dare. Everyone else takes a penalty.'),
                   textAlign: TextAlign.center,
                   style: PixelFonts.body(pal.text),
                 ),

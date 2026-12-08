@@ -12,6 +12,7 @@ import '../how_to_play.dart';
 import '../../widgets/sprites.dart';
 import 'question_bank.dart';
 import 'unique_answer_game.dart';
+import '../../l10n/l10n.dart';
 
 enum _Phase { setup, prompt, timing, reveal, winner }
 
@@ -68,7 +69,8 @@ class _UniqueAnswerScreenState extends State<UniqueAnswerScreen> {
       final host = _host ?? players.first;
       _game = UniqueAnswerGame(host: host, contestants: [...players.where((p) => p != host)]);
     }
-    _deck = _bank!.deck(categories: _categories, difficulties: _difficulties);
+    final lang = context.lang;
+    _deck = _bank!.deck(categories: _categories, difficulties: _difficulties, translate: (s) => trIn(lang, s));
     _lastResult = null;
     _nextPrompt();
   }
@@ -107,11 +109,11 @@ class _UniqueAnswerScreenState extends State<UniqueAnswerScreen> {
     final ok = g.eliminate(hits);
     setState(() {
       if (!ok) {
-        _lastResult = 'Everyone matched! Everyone takes a penalty, nobody is out.';
+        _lastResult = tr(context, 'Everyone matched! Everyone takes a penalty, nobody is out.');
       } else if (hits.isEmpty) {
-        _lastResult = 'All unique! The host takes a penalty.';
+        _lastResult = tr(context, 'All unique! The host takes a penalty.');
       } else {
-        _lastResult = '${hits.join(', ')} ${hits.length == 1 ? 'is' : 'are'} out. Penalty!';
+        _lastResult = tr(context, hits.length == 1 ? '{names} is out. Penalty!' : '{names} are out. Penalty!', {'names': hits.join(', ')});
       }
     });
     if (g.isOver) {
@@ -148,7 +150,7 @@ class _UniqueAnswerScreenState extends State<UniqueAnswerScreen> {
 
   Widget _label(String s) => Padding(
         padding: const EdgeInsets.only(top: 18, bottom: 8),
-        child: Text(s, style: PixelFonts.title(context.pal.textDim, size: 10)),
+        child: Text(tr(context, s), style: PixelFonts.title(context.pal.textDim, size: 10)),
       );
 
   Widget _setup(BuildContext context) {
@@ -159,15 +161,13 @@ class _UniqueAnswerScreenState extends State<UniqueAnswerScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         PixelBox(
           child: Text(
-            'The host reads a prompt. Everyone else writes an answer before time runs out. '
-            'Reveal together. Match anyone and you are out. Final two must also dodge the host\'s answer.',
+            tr(context, 'The host reads a prompt. Everyone else writes an answer before time runs out. Reveal together. Match anyone and you are out. Final two must also dodge the host\'s answer.'),
             style: PixelFonts.body(pal.text, size: 22),
           ),
         ),
         _label('HOST'),
         if (_quick)
-          Text('Whoever holds the phone. Players keep track of who is out. '
-              'Add 3+ names and the phone tracks it for you.',
+          Text(tr(context, 'Whoever holds the phone. Players keep track of who is out. Add 3+ names and the phone tracks it for you.'),
               style: PixelFonts.body(pal.textDim, size: 22))
         else
           Wrap(spacing: 8, runSpacing: 8, children: [
@@ -225,9 +225,9 @@ class _UniqueAnswerScreenState extends State<UniqueAnswerScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(children: [
-          Text('ROUND ${g?.round ?? _quickRound}', style: PixelFonts.title(pal.accent, size: 11)),
+          Text(tr(context, 'ROUND {n}', {'n': g?.round ?? _quickRound}), style: PixelFonts.title(pal.accent, size: 11)),
           const Spacer(),
-          if (g != null) Text('HOST: ${g.host}', style: PixelFonts.body(pal.textDim, size: 22)),
+          if (g != null) Text(tr(context, 'HOST: {name}', {'name': g.host}), style: PixelFonts.body(pal.textDim, size: 22)),
         ]),
         if (_lastResult != null) ...[
           const SizedBox(height: 10),
@@ -242,7 +242,7 @@ class _UniqueAnswerScreenState extends State<UniqueAnswerScreen> {
           PixelBox(
             borderColor: pal.accent,
             padding: const EdgeInsets.all(10),
-            child: Text('FINAL TWO: the host writes an answer too. Don\'t match it!',
+            child: Text(tr(context, 'FINAL TWO: the host writes an answer too. Don\'t match it!'),
                 style: PixelFonts.body(pal.accent, size: 22)),
           ),
         ],
@@ -278,7 +278,7 @@ class _UniqueAnswerScreenState extends State<UniqueAnswerScreen> {
               child: PixelButton(label: 'Skip', color: pal.panel, textColor: pal.text, expand: true, onTap: _nextPrompt),
             ),
             const SizedBox(width: 10),
-            Expanded(flex: 2, child: PixelButton(label: 'Go! ${_seconds}s', expand: true, onTap: _startTimer)),
+            Expanded(flex: 2, child: PixelButton(label: tr(context, 'Go! {s}s', {'s': _seconds}), expand: true, onTap: _startTimer)),
           ])
         else
           PixelButton(
@@ -300,14 +300,13 @@ class _UniqueAnswerScreenState extends State<UniqueAnswerScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('REVEAL!', textAlign: TextAlign.center, style: PixelFonts.title(pal.primary, size: 26)),
+        Text(tr(context, 'REVEAL!'), textAlign: TextAlign.center, style: PixelFonts.title(pal.primary, size: 26)),
         const SizedBox(height: 10),
         Text(_prompt, textAlign: TextAlign.center, style: PixelFonts.body(pal.textDim)),
         const SizedBox(height: 18),
         PixelBox(
           child: Text(
-            'Everyone flips their answer. Matched someone or left it blank? You are out. Penalty!\n\n'
-            'Down to two? They also need to dodge the host\'s answer.',
+            tr(context, 'Everyone flips their answer. Matched someone or left it blank? You are out. Penalty!\n\nDown to two? They also need to dodge the host\'s answer.'),
             style: PixelFonts.body(pal.text, size: 22),
           ),
         ),
@@ -341,15 +340,15 @@ class _UniqueAnswerScreenState extends State<UniqueAnswerScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('REVEAL!', textAlign: TextAlign.center, style: PixelFonts.title(pal.primary, size: 26)),
+        Text(tr(context, 'REVEAL!'), textAlign: TextAlign.center, style: PixelFonts.title(pal.primary, size: 26)),
         const SizedBox(height: 10),
         Text(_prompt, textAlign: TextAlign.center, style: PixelFonts.body(pal.textDim)),
         const SizedBox(height: 18),
         PixelBox(
           child: Text(
             g.finalTwo
-                ? 'Host, tap anyone who matched the other player OR your answer (or left it blank).'
-                : 'Host, tap everyone whose answer matched someone else (or left it blank).',
+                ? tr(context, 'Host, tap anyone who matched the other player OR your answer (or left it blank).')
+                : tr(context, 'Host, tap everyone whose answer matched someone else (or left it blank).'),
             style: PixelFonts.body(pal.text, size: 22),
           ),
         ),
@@ -369,7 +368,7 @@ class _UniqueAnswerScreenState extends State<UniqueAnswerScreen> {
           ),
         ),
         PixelButton(
-          label: _matched.isEmpty ? 'Nobody matched' : 'Knock out ${_matched.length}',
+          label: _matched.isEmpty ? 'Nobody matched' : tr(context, 'Knock out {n}', {'n': _matched.length}),
           expand: true,
           onTap: _lockIn,
         ),
@@ -385,12 +384,12 @@ class _UniqueAnswerScreenState extends State<UniqueAnswerScreen> {
         const Spacer(),
         PixelSprite(Sprites.crown, pixel: 9),
         const SizedBox(height: 20),
-        Text(g?.winner ?? 'WINNER!', style: PixelFonts.title(pal.accent, size: 24)),
+        Text(g?.winner ?? tr(context, 'WINNER!'), style: PixelFonts.title(pal.accent, size: 24)),
         const SizedBox(height: 10),
-        Text(g == null ? 'Last one standing is one of a kind!' : 'is one of a kind!',
+        Text(tr(context, g == null ? 'Last one standing is one of a kind!' : 'is one of a kind!'),
             textAlign: TextAlign.center, style: PixelFonts.body(pal.text, size: 28)),
         const SizedBox(height: 10),
-        Text(g == null ? 'Winner hands out a penalty per player.' : 'Winner hands out ${g.out.length} penalties.',
+        Text(g == null ? tr(context, 'Winner hands out a penalty per player.') : tr(context, 'Winner hands out {n} penalties.', {'n': g.out.length}),
             style: PixelFonts.body(pal.textDim)),
         const Spacer(),
         PixelButton(label: 'Play again', expand: true, onTap: () => setState(() => _phase = _Phase.setup)),

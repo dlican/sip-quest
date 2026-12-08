@@ -84,22 +84,30 @@ class QuestionBank {
 
   /// Builds a non-repeating stream of prompts filtered by category/difficulty.
   /// Letter templates are mixed in (about 1 in 5) with a random letter.
-  QuestionDeck deck({Set<String>? categories, Set<Difficulty>? difficulties, Random? random}) {
+  /// [translate] turns English prompt text into the player's language.
+  QuestionDeck deck({
+    Set<String>? categories,
+    Set<Difficulty>? difficulties,
+    Random? random,
+    String Function(String english) translate = _same,
+  }) {
     final r = random ?? Random();
     bool catOk(String c) => categories == null || categories.isEmpty || categories.contains(c);
     final ds = (difficulties == null || difficulties.isEmpty) ? Difficulty.values.toSet() : difficulties;
     final pool = [
       for (final q in questions)
-        if (catOk(q.category) && ds.contains(q.difficulty)) q.text,
+        if (catOk(q.category) && ds.contains(q.difficulty)) translate(q.text),
     ];
     final tpls = [for (final t in templates) if (catOk(t.category)) t];
     final easyOnly = ds.length == 1 && ds.contains(Difficulty.easy);
-    return QuestionDeck._(pool, tpls, easyOnly, r);
+    return QuestionDeck._(pool, tpls, easyOnly, r, translate);
   }
+
+  static String _same(String s) => s;
 }
 
 class QuestionDeck {
-  QuestionDeck._(this._pool, this._templates, this._easyLetters, this._random) {
+  QuestionDeck._(this._pool, this._templates, this._easyLetters, this._random, this._translate) {
     _refill();
   }
 
@@ -107,6 +115,7 @@ class QuestionDeck {
   final List<LetterTemplate> _templates;
   final bool _easyLetters;
   final Random _random;
+  final String Function(String) _translate;
   final List<String> _queue = [];
   final Set<String> _usedTemplates = {};
 
@@ -120,20 +129,20 @@ class QuestionDeck {
   }
 
   String next() {
-    if (isEmpty) return 'Name something in this room';
+    if (isEmpty) return _translate('Name something in this room');
     final useTemplate = _templates.isNotEmpty && (_pool.isEmpty || _random.nextInt(5) == 0);
     if (useTemplate) {
       final t = _templates[_random.nextInt(_templates.length)];
       final letters = (_easyLetters && t.easyLetters.isNotEmpty) ? t.easyLetters : t.allLetters;
       if (letters.isNotEmpty) {
         for (var tries = 0; tries < 8; tries++) {
-          final text = t.template.replaceAll('{L}', letters[_random.nextInt(letters.length)]);
+          final text = _translate(t.template).replaceAll('{L}', letters[_random.nextInt(letters.length)]);
           if (_usedTemplates.add(text)) return text;
         }
       }
     }
     if (_queue.isEmpty) _refill();
-    if (_queue.isEmpty) return 'Name something in this room';
+    if (_queue.isEmpty) return _translate('Name something in this room');
     return _queue.removeLast();
   }
 }

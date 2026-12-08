@@ -176,7 +176,10 @@ class _GameTile extends StatelessWidget {
               height: 72,
               color: pal.bg,
               alignment: Alignment.center,
-              child: AnimatedGameIcon(id: game.id, sprite: game.icon, clock: clock, phase: phase),
+              // Smaller pixels leave room for the idle motion inside the box.
+              child: ClipRect(
+                child: AnimatedGameIcon(id: game.id, sprite: game.icon, clock: clock, phase: phase, pixel: 4),
+              ),
             ),
             const SizedBox(width: 14),
             Expanded(

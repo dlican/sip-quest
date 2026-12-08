@@ -33,16 +33,16 @@ class AboutScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('HI THERE!', style: PixelFonts.title(pal.accent, size: 12)),
+                Text('HI, WE\'RE YFT GAMING!', style: PixelFonts.title(pal.accent, size: 12)),
                 const SizedBox(height: 10),
                 Text(
-                  'Some of my best nights are spent with my friends playing party games: '
+                  'Some of our best nights are spent with friends playing party games: '
                   'shouting out clues, bluffing our way through rounds and laughing until it hurts.',
                   style: PixelFonts.body(pal.text),
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Party Party is the collection of the games we actually play. I put them all in one '
+                  'Party Party is the collection of the games we actually play. We put them all in one '
                   'app so you can share the fun too. Grab your friends, pass the phone and have a great time!',
                   style: PixelFonts.body(pal.text),
                 ),

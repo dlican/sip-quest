@@ -24,7 +24,7 @@ const Map<String, List<String>> imposterWords = {
   ],
   'Sports & games': [
     'Soccer', 'Chess', 'Bowling', 'Surfing', 'Basketball', 'Golf', 'Skiing', 'Tennis',
-    'Hide and seek', 'Karate', 'Boxing', 'Skateboarding', 'Volleyball', 'Darts', 'Poker',
+    'Hide and seek', 'Karate', 'Boxing', 'Skateboarding', 'Volleyball', 'Darts', 'Archery',
   ],
   'Events': [
     'Wedding', 'Birthday party', 'Job interview', 'First date', 'Graduation', 'Road trip',

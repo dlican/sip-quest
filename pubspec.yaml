@@ -1,7 +1,7 @@
 name: sip_quest
 description: "Party Party: a pixel-art, fully offline party game collection."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.12.0

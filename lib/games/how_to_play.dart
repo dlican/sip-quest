@@ -109,11 +109,11 @@ const Map<String, HowTo> howToPlay = {
     demo: horseRacingDemo,
     period: Duration(milliseconds: 3400),
     steps: [
-      'Everyone picks a suit and bets penalties and dares on it.',
+      'Everyone picks a suit to cheer for.',
       'Turn the phone sideways. Each card drawn moves that suit\'s ace forward.',
       'Once every horse passes a sideways setback card, it flips and that suit moves back.',
     ],
-    penalty: 'Winners hand out double their bet. Everyone else takes theirs.',
+    penalty: 'If your horse wins, hand out a dare. Everyone else takes a penalty.',
   ),
   'ride_the_bus': HowTo(
     demo: rideTheBusDemo,

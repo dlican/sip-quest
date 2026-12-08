@@ -5,7 +5,6 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sip_quest/games/cards.dart';
 import 'package:sip_quest/games/horse_racing/horse_race.dart';
-import 'package:sip_quest/games/horse_racing/horse_racing_screen.dart';
 import 'package:sip_quest/games/kings_cup/kings_cup_game.dart';
 import 'package:sip_quest/games/unique_answer/question_bank.dart';
 import 'package:sip_quest/games/unique_answer/unique_answer_game.dart';
@@ -68,12 +67,5 @@ void main() {
       }
       expect(r.winner, isNotNull);
     }
-  });
-
-  test('horse race bets read as penalties and dares', () {
-    expect(betAmount(2, 0), '2 penalties');
-    expect(betAmount(1, 1), '1 penalty + 1 dare');
-    expect(betAmount(0, 4), '4 dares');
-    expect(betAmount(0, 0), 'nothing');
   });
 }

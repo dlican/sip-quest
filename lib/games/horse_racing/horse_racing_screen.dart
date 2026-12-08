@@ -15,26 +15,7 @@ import '../../widgets/sprites.dart';
 import '../cards.dart';
 import 'horse_race.dart';
 
-class _Bet {
-  _Bet(this.suit);
-  Suit suit;
-  int penalties = 2;
-  int dares = 0;
-}
-
-String penaltyCount(int n) => '$n penalt${n == 1 ? 'y' : 'ies'}';
-String dareCount(int n) => '$n dare${n == 1 ? '' : 's'}';
-
-/// "3 penalties + 1 dare", or "nothing" for an empty bet.
-String betAmount(int penalties, int dares) {
-  final parts = [
-    if (penalties > 0) penaltyCount(penalties),
-    if (dares > 0) dareCount(dares),
-  ];
-  return parts.isEmpty ? 'nothing' : parts.join(' + ');
-}
-
-enum _Phase { bets, race, results }
+enum _Phase { picks, race, results }
 
 class HorseRacingScreen extends StatefulWidget {
   const HorseRacingScreen({super.key});
@@ -44,8 +25,9 @@ class HorseRacingScreen extends StatefulWidget {
 }
 
 class _HorseRacingScreenState extends State<HorseRacingScreen> {
-  _Phase _phase = _Phase.bets;
-  final Map<String, _Bet> _bets = {};
+  _Phase _phase = _Phase.picks;
+  /// The horse each player is cheering for.
+  final Map<String, Suit> _picks = {};
   HorseRace _race = HorseRace();
   String _log = 'And they\'re off!';
   Timer? _auto;
@@ -140,7 +122,7 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
           child: KeyedSubtree(
             key: ValueKey(_phase),
             child: switch (_phase) {
-              _Phase.bets => _betsView(context),
+              _Phase.picks => _picksView(context),
               _Phase.race => _raceView(context),
               _Phase.results => _resultsView(context),
             },
@@ -150,18 +132,18 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
     );
   }
 
-  Widget _betsView(BuildContext context) {
+  Widget _picksView(BuildContext context) {
     final pal = context.pal;
     final players = context.app.players;
     for (final p in players) {
-      _bets.putIfAbsent(p, () => _Bet(Suit.values[Random().nextInt(4)]));
+      _picks.putIfAbsent(p, () => Suit.values[Random().nextInt(4)]);
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         PixelBox(
           child: Text(
-            'Pick a horse and bet penalties and dares. If your horse wins, hand out double. If not, take your bet.',
+            'Everyone picks a horse to cheer for. If yours wins, hand out a dare. If not, take a penalty.',
             style: PixelFonts.body(pal.text, size: 22),
           ),
         ),
@@ -170,14 +152,14 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
           child: players.isEmpty
               ? Center(
                   child: Text(
-                    'No players added. Call your bets out loud!',
+                    'No players added. Call your horses out loud!',
                     textAlign: TextAlign.center,
                     style: PixelFonts.body(pal.textDim),
                   ),
                 )
               : ListView(
                   children: [
-                    for (final p in players) _betRow(context, p, _bets[p]!),
+                    for (final p in players) _pickRow(context, p),
                   ],
                 ),
         ),
@@ -187,44 +169,9 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
     );
   }
 
-  Widget _stepper(
-    String Function(int) label,
-    int value,
-    Color color,
-    void Function(int) set,
-    int maxValue,
-  ) {
+  Widget _pickRow(BuildContext context, String player) {
     final pal = context.pal;
-    Widget tap(String label, Color c, int next) => GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => setState(() => set(next.clamp(0, maxValue))),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        child: Text(label, style: PixelFonts.title(c, size: 16)),
-      ),
-    );
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        tap('-', pal.primary, value - 1),
-        SizedBox(
-          width: 96,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              label(value),
-              maxLines: 1,
-              style: PixelFonts.title(color, size: 11),
-            ),
-          ),
-        ),
-        tap('+', pal.secondary, value + 1),
-      ],
-    );
-  }
-
-  Widget _betRow(BuildContext context, String player, _Bet bet) {
-    final pal = context.pal;
+    final pick = _picks[player]!;
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: PixelBox(
@@ -233,43 +180,23 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(player, style: PixelFonts.body(pal.text, size: 28)),
-            Wrap(
-              spacing: 8,
-              runSpacing: 2,
-              children: [
-                _stepper(
-                  penaltyCount,
-                  bet.penalties,
-                  pal.accent,
-                  (v) => bet.penalties = v,
-                  10,
-                ),
-                _stepper(
-                  dareCount,
-                  bet.dares,
-                  pal.primary,
-                  (v) => bet.dares = v,
-                  5,
-                ),
-              ],
-            ),
             const SizedBox(height: 8),
             Row(
               children: [
                 for (final s in Suit.values)
                   Expanded(
                     child: GestureDetector(
-                      onTap: () => setState(() => bet.suit = s),
+                      onTap: () => setState(() => _picks[player] = s),
                       child: Container(
                         height: 40,
                         margin: const EdgeInsets.only(right: 6),
                         decoration: BoxDecoration(
                           // Card-face tiles keep the black suits readable on dark styles.
                           color: pal.cardFace.withValues(
-                            alpha: bet.suit == s ? 1 : 0.4,
+                            alpha: pick == s ? 1 : 0.4,
                           ),
                           border: Border.all(
-                            color: bet.suit == s ? _suitColor(s) : pal.panel,
+                            color: pick == s ? _suitColor(s) : pal.panel,
                             width: 3,
                           ),
                         ),
@@ -554,17 +481,15 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
           child: ListView(
             children: [
               for (final p in players)
-                if (_bets[p] case final bet?)
+                if (_picks[p] case final pick?)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: PixelBox(
                       padding: const EdgeInsets.all(10),
                       child: Text(
-                        bet.suit == w
-                            ? '$p hands out ${betAmount(bet.penalties * 2, bet.dares * 2)}'
-                            : '$p takes ${betAmount(bet.penalties, bet.dares)}',
+                        pick == w ? '$p hands out a dare' : '$p takes a penalty',
                         style: PixelFonts.body(
-                          bet.suit == w ? pal.secondary : pal.text,
+                          pick == w ? pal.secondary : pal.text,
                           size: 26,
                         ),
                       ),
@@ -572,7 +497,7 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
                   ),
               if (players.isEmpty)
                 Text(
-                  'Winners hand out double their bet. Everyone else takes theirs.',
+                  'If your horse won, hand out a dare. Everyone else takes a penalty.',
                   textAlign: TextAlign.center,
                   style: PixelFonts.body(pal.text),
                 ),
@@ -582,7 +507,7 @@ class _HorseRacingScreenState extends State<HorseRacingScreen> {
         PixelButton(
           label: 'New race',
           expand: true,
-          onTap: () => setState(() => _phase = _Phase.bets),
+          onTap: () => setState(() => _phase = _Phase.picks),
         ),
       ],
     );

@@ -35,7 +35,7 @@ ELEVEN GAMES
 • Mafia: secret roles and deadly nights for 5+ players, no narrator needed
 • Fishbowl: everyone fills the bowl with secret slips, then teams describe, one-word and act them out over three rounds
 • Paranoia: a secret question, a name said out loud
-• Horse Racing: bet penalties and dares on a suit and watch the aces race
+• Horse Racing: pick a suit and watch the aces race
 • Ride the Bus: four right in a row to get off
 • Hot Potato: name one and pass it on before the hidden fuse blows
 
@@ -64,8 +64,8 @@ party,games,imposter,mafia,charades,fishbowl,group,friends,card game,pixel,retro
 - Mature/Suggestive Themes: **Infrequent/Mild** (some Paranoia questions)
 - Profanity or Crude Humor: **Infrequent/Mild**
 - Alcohol, Tobacco, or Drug Use or References: **None**
-- Everything else: **None**. Unrestricted web access: No. Gambling: No (bets are
-  penalties, no money).
+- Everything else: **None**, including Simulated Gambling (Horse Racing has no
+  wagers; players just pick a horse). Unrestricted web access: No. Gambling: No.
 - Expected result: **13+**.
 
 ## Export compliance

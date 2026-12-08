@@ -374,7 +374,7 @@ Widget horseRacingDemo(BuildContext context, double t) {
       ],
       at(254, 0, PixelSprite(Sprites.flag, pixel: 4)),
       at(220, 140, fade(seg(t, 0.82, 0.88), DemoCaption('SPADES WIN', color: pal.accent))),
-      at(8, 140, DemoCaption('BET ON A SUIT', color: pal.textDim)),
+      at(8, 140, DemoCaption('PICK A SUIT', color: pal.textDim)),
     ],
   );
 }

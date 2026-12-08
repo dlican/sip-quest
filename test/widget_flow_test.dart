@@ -197,13 +197,10 @@ void main() {
   });
 
   testWidgets(
-    'Horse Racing: bets take penalties and dares, race lays out in landscape',
+    'Horse Racing: players pick a horse, race lays out in landscape',
     (tester) async {
       await pumpApp(tester, open: 'horse_racing');
-      expect(find.text('2 penalties'), findsNWidgets(players.length));
-      await tester.tap(find.text('+').at(1)); // first player's dares
-      await tester.pump();
-      expect(find.text('1 dare'), findsOneWidget);
+      expect(find.text('2 penalties'), findsNothing);
       await tapText(tester, 'START RACE');
       // Phone turned sideways.
       tester.view.physicalSize = const Size(2400, 1080);

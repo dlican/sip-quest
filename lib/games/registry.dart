@@ -91,7 +91,7 @@ final List<GameMode> gameModes = [
   GameMode(
     id: 'horse_racing',
     title: 'Horse Racing',
-    tagline: 'Bet penalties and dares on a suit. Watch the aces race.',
+    tagline: 'Pick a suit and cheer. Watch the aces race.',
     icon: Sprites.horse,
     builder: (_) => const HorseRacingScreen(),
   ),
